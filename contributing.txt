@@ -30,7 +30,7 @@ Mroya Studio is translation-ready and uses the WordPress internationalization (i
 
 = Generating translation files =
 
-1. After adding or modifying translatable strings, run `npm run i18n:pot`. This generates or updates the languages/mroya.pot translation template.
+1. After adding or modifying translatable strings, run `npm run i18n:pot`. This generates or updates the languages/mroya-studio.pot translation template.
 
 2. To update existing PO translation files using the latest POT template, run `npm run i18n:update`.
 
