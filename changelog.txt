@@ -1,3 +1,9 @@
+1.1.1: Dec 04, 2026
+- FIX: Theme tags.
+- UPDATE: package.json.
+- UPDATE: languages/mroya-child.pot.
+- IMPROVEMENT: Generation of pot-files.
+
 1.1.0: Nov 20, 2026
 - IMPROVEMENT: Code readability.
 - FIX: Patterns.

@@ -1,10 +1,10 @@
 === Mroya Studio ===
 
 Contributors: Uladzimir Kulesh
-Tags: one-column, two-columns, three-columns, four-columns, custom-colors, custom-header, custom-menu, custom-logo, featured-images, full-site-editing, block-patterns, sticky-post, threaded-comments, translation-ready, wide-blocks, block-styles, style-variations, blog, portfolio
+Tags: one-column, two-columns, three-columns, four-columns, grid-layout, wide-blocks, custom-colors, custom-header, custom-logo, custom-menu, featured-images, sticky-post, threaded-comments, full-site-editing, template-editing, block-patterns, block-styles, style-variations, editor-style, translation-ready, blog, portfolio
 Requires at least: 7.1
 Tested up to: 7.1
-Version: 1.1.0
+Version: 1.1.1
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 

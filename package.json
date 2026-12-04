@@ -1,6 +1,6 @@
 {
   "name": "mroya-studio",
-  "version": "1.0.0",
+  "version": "1.1.1",
   "description": "Mroya Studio WordPress Theme",
   "author": "Uladzimir Kulesh",
   "license": "GPL-2.0-or-later",
@@ -19,7 +19,11 @@
   "type": "module",
   "scripts": {
     "build": "node build.js",
-    "watch": "node build.js --watch"
+    "watch": "node build.js --watch",
+		"i18n:pot": "wp i18n make-pot . languages/mroya-studio.pot --domain=mroya-studio --package-name=\"Mroya Studio WordPress Theme\" --headers='{\"Language-Team\":\"Mroya Studio <hello@mroya.eu>\",\"Last-Translator\":\"Uladzimir Kulesh <hello@mroya.eu>\", \"Report-Msgid-Bugs-To\":\"hello@mroya.eu\",\"Language\":\"en_US\"}' --exclude=node_modules,build.js,vendors,.git,.gitignore,.gitattributes,README.md",
+		"i18n:update": "wp i18n update-po languages/mroya-studio.pot languages",
+		"i18n:mo": "wp i18n make-mo languages",
+		"i18n:json": "wp i18n make-json languages"
   },
   "devDependencies": {
     "esbuild": "^0.28.1",
