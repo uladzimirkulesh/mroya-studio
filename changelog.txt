@@ -1,5 +1,6 @@
 1.1.2: Dec 14, 2026
 - FIX: header.php.
+- FIX: header-fixed.php
 - CHECKED: Compatibility with WordPress 7.2.
 
 1.1.1: Dec 04, 2026
