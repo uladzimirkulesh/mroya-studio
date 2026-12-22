@@ -3,6 +3,10 @@
   var MagicCursor = class {
     constructor(rootEl) {
       this.root = rootEl;
+      this.isVisible = false;
+      this.showTimer = null;
+      this.onMove = this.onMove.bind(this);
+      this.onLeaveWindow = this.onLeaveWindow.bind(this);
       gsap.set(this.root, { xPercent: -50, yPercent: -50 });
       this.xTo = gsap.quickTo(this.root, "x", { duration: 0.25, ease: "power2.out" });
       this.yTo = gsap.quickTo(this.root, "y", { duration: 0.25, ease: "power2.out" });
@@ -12,13 +16,34 @@
     Core movement
     -------------------------------------------------------*/
     enableMouseTracking() {
-      window.addEventListener("mousemove", (e) => {
-        this.xTo(e.clientX);
-        this.yTo(e.clientY);
-        setTimeout(() => {
-          this.root.classList.add("is-active");
-        }, 250);
-      });
+      window.addEventListener("mousemove", this.onMove, { passive: true });
+      document.documentElement.addEventListener("mouseleave", this.onLeaveWindow);
+    }
+    onMove(e) {
+      this.xTo(e.clientX);
+      this.yTo(e.clientY);
+      if (this.isVisible || this.showTimer) return;
+      this.showTimer = setTimeout(() => {
+        this.root.classList.add("is-active");
+        this.isVisible = true;
+        this.showTimer = null;
+      }, 250);
+    }
+    onLeaveWindow() {
+      clearTimeout(this.showTimer);
+      this.showTimer = null;
+      this.isVisible = false;
+      this.root.classList.remove("is-active");
+    }
+    destroy() {
+      window.removeEventListener("mousemove", this.onMove);
+      document.documentElement.removeEventListener("mouseleave", this.onLeaveWindow);
+      clearTimeout(this.showTimer);
+      gsap.killTweensOf(this.root);
+      gsap.set(this.root, { clearProps: "all" });
+      this.setLabel();
+      this.root.classList.remove("is-active", "state--blurred");
+      this.isVisible = false;
     }
     /*-------------------------------------------------------
     Inner labels
@@ -41,7 +66,8 @@
         scale: to,
         autoAlpha: 0.07,
         duration: 0.25,
-        ease: gsap.defaults().ease
+        ease: gsap.defaults().ease,
+        overwrite: "auto"
       });
     }
     pulse(from = 0.8, to = 0.6) {
@@ -52,7 +78,8 @@
         duration: 0.05,
         yoyo: true,
         repeat: 1,
-        ease: "none"
+        ease: "none",
+        overwrite: "auto"
       });
     }
     hide(from = 0.1, to = 0.3) {
@@ -62,18 +89,21 @@
         scale: to,
         autoAlpha: 0,
         duration: 0.25,
-        ease: gsap.defaults().ease
+        ease: gsap.defaults().ease,
+        overwrite: "auto"
       });
     }
     thumbnail(from = 0.1, to = 1) {
-      this.setLabel(wp.i18n.__("[ Open ]", "mroya-studio"));
+      const label = window.wp?.i18n ? wp.i18n.__("[ Open ]", "mroya-personal") : "[ Open ]";
+      this.setLabel(label);
       gsap.fromTo(this.root, {
         scale: from
       }, {
         scale: to,
         backgroundColor: "rgba(0, 0, 0, 0.3)",
         duration: 0.25,
-        ease: gsap.defaults().ease
+        ease: gsap.defaults().ease,
+        overwrite: "auto"
       });
     }
     reset() {
@@ -83,7 +113,8 @@
         backgroundColor: "var(--wp--custom--color--cursor)",
         autoAlpha: 1,
         duration: 0.25,
-        ease: gsap.defaults().ease
+        ease: gsap.defaults().ease,
+        overwrite: "auto"
       });
     }
     /*-------------------------------------------------------
@@ -98,37 +129,77 @@
   };
 
   // src/js/animations/magic-cursor/index.js
+  var SELECTOR_THUMBNAIL = ".wp-block-post-featured-image a";
+  var SELECTOR_HIDE = "button, input, textarea, .wp-block-button:not(.is-style-more-3):not(.is-style-more-4) a, .comment-reply-link, .post-page-numbers, .wp-block-query-pagination a";
+  var SELECTOR_LINK = "a:not(.comment-reply-link):not(.post-page-numbers)";
+  var SELECTOR_LINK_EXCLUDED = ".wp-block-post-featured-image, .wp-block-button:not(.is-style-more-3):not(.is-style-more-4), .wp-block-query-pagination";
   function initMagicCursor() {
     const el = document.querySelector(".magic-cursor");
     if (!el) return;
-    let mm = gsap.matchMedia();
-    mm.add("(min-width: 960px)", () => {
-      const cursor = new MagicCursor(el);
-      bindMagicCursorEvents(cursor);
-    });
-    function bindMagicCursorEvents(cursor) {
-      document.querySelectorAll("a:not(.comment-reply-link):not(.post-page-numbers)").forEach((el2) => {
-        if (el2.closest(".wp-block-post-featured-image, .wp-block-button:not(.is-style-more-3):not(.is-style-more-4), .wp-block-query-pagination")) return;
-        el2.addEventListener("mouseenter", () => cursor.expand());
-        el2.addEventListener("mouseleave", () => cursor.reset());
-        el2.addEventListener("click", () => cursor.pulse());
-      });
-      document.querySelectorAll("button, input, textarea, .wp-block-button:not(.is-style-more-3):not(.is-style-more-4) a, .comment-reply-link, .post-page-numbers, .wp-block-query-pagination a").forEach((el2) => {
-        el2.addEventListener("mouseenter", () => cursor.hide());
-        el2.addEventListener("mouseleave", () => cursor.reset());
-      });
-      document.querySelectorAll(".wp-block-post-featured-image a").forEach((el2) => {
-        el2.addEventListener("mouseenter", () => {
-          cursor.thumbnail();
-          cursor.addState("blured");
-        });
-        el2.addEventListener("mouseleave", () => {
-          cursor.reset();
-          cursor.removeState("blured");
-        });
-        el2.addEventListener("click", () => cursor.pulse(1, 0.8));
-      });
+    const mm = gsap.matchMedia();
+    mm.add(
+      "(min-width: 960px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
+      () => {
+        const cursor = new MagicCursor(el);
+        const unbind = bindMagicCursorEvents(cursor);
+        return () => {
+          unbind();
+          cursor.destroy();
+        };
+      }
+    );
+  }
+  function resolveTarget(node) {
+    if (!(node instanceof Element)) return null;
+    const thumbnail = node.closest(SELECTOR_THUMBNAIL);
+    if (thumbnail) return { type: "thumbnail", el: thumbnail };
+    const hide = node.closest(SELECTOR_HIDE);
+    if (hide) return { type: "hide", el: hide };
+    const link = node.closest(SELECTOR_LINK);
+    if (link && !link.closest(SELECTOR_LINK_EXCLUDED)) {
+      return { type: "link", el: link };
     }
+    return null;
+  }
+  function bindMagicCursorEvents(cursor) {
+    let current = null;
+    const enter = ({ type }) => {
+      if (type === "thumbnail") {
+        cursor.thumbnail();
+        cursor.addState("blurred");
+      } else if (type === "hide") {
+        cursor.hide();
+      } else {
+        cursor.expand();
+      }
+    };
+    const leave = ({ type }) => {
+      cursor.reset();
+      if (type === "thumbnail") cursor.removeState("blurred");
+    };
+    const update = (next) => {
+      if (current?.el === next?.el) return;
+      if (current) leave(current);
+      if (next) enter(next);
+      current = next;
+    };
+    const onOver = (e) => update(resolveTarget(e.target));
+    const onOut = (e) => {
+      if (!e.relatedTarget) update(null);
+    };
+    const onClick = () => {
+      if (current?.type === "link") cursor.pulse();
+      if (current?.type === "thumbnail") cursor.pulse(1, 0.8);
+    };
+    document.addEventListener("mouseover", onOver);
+    document.addEventListener("mouseout", onOut);
+    document.addEventListener("click", onClick);
+    return () => {
+      document.removeEventListener("mouseover", onOver);
+      document.removeEventListener("mouseout", onOut);
+      document.removeEventListener("click", onClick);
+      current = null;
+    };
   }
 
   // src/js/animations/header.js

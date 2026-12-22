@@ -5,7 +5,6 @@
   left: 0;
   pointer-events: none;
   z-index: 100000;
-  transform: translate(-50%, -50%);
   will-change: transform;
   background-color: var(--wp--custom--color--cursor);
   width: 6.25rem;
@@ -24,11 +23,11 @@
     opacity: 1;
   }
 }
-.magic-cursor.state--blured {
+.magic-cursor.state--blurred {
   mix-blend-mode: unset;
   backdrop-filter: blur(5px);
 }
-.magic-cursor.state--blured .magic-cursor__label {
+.magic-cursor.state--blurred .magic-cursor__label {
   color: #fff;
   font-size: var(--wp--preset--font-size--x-small);
   font-family: var(--wp--preset--font-family--font-monospace);

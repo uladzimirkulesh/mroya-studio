@@ -72,10 +72,18 @@ function mroya_studio_assets() {
 			get_stylesheet_directory_uri() . '/assets/js/animations' . $suffix . '.js',
 			array(
 				'mroya-studio-screen',
-				'mroya-premium-screen'
+				'mroya-premium-screen',
+				'wp-i18n',
 			),
 			$version,
 			true
+		);
+
+		// Load JSON translations for strings used in the animations script.
+		wp_set_script_translations(
+			'mroya-studio-animations',
+			'mroya-studio',
+			get_stylesheet_directory() . '/languages'
 		);
 	}
 }
@@ -177,7 +185,8 @@ add_filter( 'query_loop_block_query_vars', 'mroya_studio_related_projects', 10, 
  */
 function mroya_studio_magic_cursor() {
 	if ( wp_script_is( 'mroya-premium-screen', 'registered' ) ) {
-		echo '<div class="magic-cursor"></div>';
+		// Decorative element, hide it from assistive technology.
+		echo '<div class="magic-cursor" aria-hidden="true"></div>';
 	}
 }
 add_action( 'wp_body_open', 'mroya_studio_magic_cursor' );

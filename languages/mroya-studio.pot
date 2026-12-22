@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: Uladzimir Kulesh <hello@mroya.eu>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-22T07:58:18+00:00\n"
+"POT-Creation-Date: 2026-12-22T17:04:28+00:00\n"
 "Project-Id-Version: Mroya Studio WordPress Theme 1.1.3\n"
 "Report-Msgid-Bugs-To: hello@mroya.eu\n"
 "X-Domain: mroya-studio\n"
@@ -40,13 +40,13 @@ msgstr ""
 msgid "https://mroya.eu/"
 msgstr ""
 
-#: functions.php:113
+#: functions.php:121
 #: patterns/header-fixed.php:29
 #: patterns/header.php:29
 msgid "Portfolio"
 msgstr ""
 
-#: functions.php:114
+#: functions.php:122
 msgid "A collection of portfolio patterns."
 msgstr ""
 
@@ -1697,11 +1697,6 @@ msgstr ""
 #: patterns/template-taxonomy-projects.php:3
 msgctxt "Pattern title"
 msgid "Projects taxonomy template"
-msgstr ""
-
-#: assets/js/animations.js:69
-#: src/js/animations/magic-cursor/class-magic-cursor.js:81
-msgid "[ Open ]"
 msgstr ""
 
 #: theme.json

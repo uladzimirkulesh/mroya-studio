@@ -1,3 +1,6 @@
+1.1.4: Dec 22, 2026
+- IMPROVEMENT: Magic Cursor.
+
 1.1.3: Dec 22, 2026
 - IMPROVEMENT: build.js.
 - IMPROVEMENT: functions.php.

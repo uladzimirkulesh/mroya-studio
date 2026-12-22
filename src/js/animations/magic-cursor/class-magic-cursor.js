@@ -4,6 +4,11 @@ Magic Cursor
 export class MagicCursor {
 	constructor( rootEl ) {
 		this.root = rootEl;
+		this.isVisible = false;
+		this.showTimer = null;
+
+		this.onMove = this.onMove.bind( this );
+		this.onLeaveWindow = this.onLeaveWindow.bind( this );
 
 		gsap.set( this.root, { xPercent: -50, yPercent: -50 } );
 
@@ -17,14 +22,43 @@ export class MagicCursor {
 	Core movement
 	-------------------------------------------------------*/
 	enableMouseTracking() {
-		window.addEventListener( 'mousemove', ( e ) => {
-			this.xTo( e.clientX );
-			this.yTo( e.clientY );
+		window.addEventListener( 'mousemove', this.onMove, { passive: true } );
+		document.documentElement.addEventListener( 'mouseleave', this.onLeaveWindow );
+	}
 
-			setTimeout( () => {
-				this.root.classList.add( 'is-active' );
-			}, 250 );
-		} );
+	onMove( e ) {
+		this.xTo( e.clientX );
+		this.yTo( e.clientY );
+
+		if ( this.isVisible || this.showTimer ) return;
+
+		// Show the cursor once, after it has been positioned.
+		this.showTimer = setTimeout( () => {
+			this.root.classList.add( 'is-active' );
+			this.isVisible = true;
+			this.showTimer = null;
+		}, 250 );
+	}
+
+	onLeaveWindow() {
+		// Hide the cursor when the pointer leaves the browser window.
+		clearTimeout( this.showTimer );
+		this.showTimer = null;
+		this.isVisible = false;
+		this.root.classList.remove( 'is-active' );
+	}
+
+	destroy() {
+		window.removeEventListener( 'mousemove', this.onMove );
+		document.documentElement.removeEventListener( 'mouseleave', this.onLeaveWindow );
+
+		clearTimeout( this.showTimer );
+		gsap.killTweensOf( this.root );
+		gsap.set( this.root, { clearProps: 'all' } );
+
+		this.setLabel();
+		this.root.classList.remove( 'is-active', 'state--blurred' );
+		this.isVisible = false;
 	}
 
 	/*-------------------------------------------------------
@@ -51,6 +85,7 @@ export class MagicCursor {
 			autoAlpha: 0.07,
 			duration: 0.25,
 			ease: gsap.defaults().ease,
+			overwrite: 'auto',
 		} );
 	}
 
@@ -63,6 +98,7 @@ export class MagicCursor {
 			yoyo: true,
 			repeat: 1,
 			ease: 'none',
+			overwrite: 'auto',
 		} );
 	}
 
@@ -74,11 +110,17 @@ export class MagicCursor {
 			autoAlpha: 0,
 			duration: 0.25,
 			ease: gsap.defaults().ease,
+			overwrite: 'auto',
 		} );
 	}
 
 	thumbnail( from = 0.1, to = 1 ) {
-		this.setLabel( wp.i18n.__( '[ Open ]', 'mroya-studio' ) );
+		// Fall back to the source string if wp.i18n is not available.
+		const label = window.wp?.i18n
+			? wp.i18n.__( '[ Open ]', 'mroya-personal' )
+			: '[ Open ]';
+
+		this.setLabel( label );
 
 		gsap.fromTo( this.root, {
 			scale: from,
@@ -87,6 +129,7 @@ export class MagicCursor {
 			backgroundColor: 'rgba(0, 0, 0, 0.3)',
 			duration: 0.25,
 			ease: gsap.defaults().ease,
+			overwrite: 'auto',
 		} );
 	}
 
@@ -99,6 +142,7 @@ export class MagicCursor {
 			autoAlpha: 1,
 			duration: 0.25,
 			ease: gsap.defaults().ease,
+			overwrite: 'auto',
 		} );
 	}
 
