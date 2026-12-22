@@ -1,24 +1,83 @@
 (() => {
   // src/js/animations/magic-cursor/class-magic-cursor.js
+  var CURSOR_STATES = {
+    default: {
+      scale: 0.1,
+      autoAlpha: 1,
+      backgroundColor: "var(--wp--custom--color--cursor)"
+    },
+    expand: {
+      scale: 0.8,
+      autoAlpha: 0.07,
+      backgroundColor: "var(--wp--custom--color--cursor)"
+    },
+    hide: {
+      scale: 0.3,
+      autoAlpha: 0,
+      backgroundColor: "var(--wp--custom--color--cursor)"
+    },
+    thumbnail: {
+      scale: 1,
+      autoAlpha: 1,
+      backgroundColor: "rgba(0, 0, 0, 0.3)"
+    }
+  };
   var MagicCursor = class {
     constructor(rootEl) {
       this.root = rootEl;
-      gsap.set(this.root, { xPercent: -50, yPercent: -50 });
+      this.controller = new AbortController();
+      this.state = "default";
+      this.activated = false;
+      this.activationTimer = null;
+      gsap.set(this.root, { xPercent: -50, yPercent: -50, scale: CURSOR_STATES.default.scale });
       this.xTo = gsap.quickTo(this.root, "x", { duration: 0.25, ease: "power2.out" });
       this.yTo = gsap.quickTo(this.root, "y", { duration: 0.25, ease: "power2.out" });
-      this.enableMouseTracking();
+      this.enablePointerTracking();
     }
     /*-------------------------------------------------------
     Core movement
     -------------------------------------------------------*/
-    enableMouseTracking() {
-      window.addEventListener("mousemove", (e) => {
+    enablePointerTracking() {
+      const { signal } = this.controller;
+      window.addEventListener("pointermove", (e) => {
+        if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+        if (!this.activated && !this.activationTimer) {
+          gsap.set(this.root, { x: e.clientX, y: e.clientY });
+          this.activationTimer = setTimeout(() => {
+            this.activationTimer = null;
+            this.activated = true;
+            this.root.classList.add("is-active");
+          }, 250);
+        }
         this.xTo(e.clientX);
         this.yTo(e.clientY);
-        setTimeout(() => {
-          this.root.classList.add("is-active");
-        }, 250);
-      });
+      }, { passive: true, signal });
+      const deactivate = () => this.deactivate();
+      document.documentElement.addEventListener("pointerleave", deactivate, { signal });
+      window.addEventListener("blur", deactivate, { signal });
+      window.addEventListener("pointercancel", deactivate, { signal });
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) deactivate();
+      }, { signal });
+    }
+    deactivate() {
+      clearTimeout(this.activationTimer);
+      this.activationTimer = null;
+      this.activated = false;
+      this.root.classList.remove("is-active");
+      this.setState("default", true);
+      this.onDeactivate?.();
+    }
+    destroy() {
+      this.controller.abort();
+      clearTimeout(this.activationTimer);
+      this.activationTimer = null;
+      this.activated = false;
+      this.state = "default";
+      gsap.killTweensOf(this.root);
+      this.setLabel();
+      this.root.classList.remove("is-active", "state--blurred");
+      gsap.set(this.root, { clearProps: "transform,opacity,visibility,backgroundColor" });
     }
     /*-------------------------------------------------------
     Inner labels
@@ -34,101 +93,122 @@
     /*-------------------------------------------------------
     Animations (pulse, expand, etc.)
     -------------------------------------------------------*/
-    expand(from = 0.1, to = 0.8) {
-      gsap.fromTo(this.root, {
-        scale: from
-      }, {
-        scale: to,
-        autoAlpha: 0.07,
+    setState(state, immediate = false) {
+      const config = CURSOR_STATES[state] ?? CURSOR_STATES.default;
+      this.state = state in CURSOR_STATES ? state : "default";
+      this.setLabel(
+        this.state === "thumbnail" ? window.wp?.i18n?.__("[ Open ]", "mroya-studio") ?? "[ Open ]" : null
+      );
+      this.root.classList.toggle("state--blurred", this.state === "thumbnail");
+      if (immediate) {
+        gsap.killTweensOf(this.root, "scale,autoAlpha,backgroundColor");
+        gsap.set(this.root, config);
+        return;
+      }
+      gsap.to(this.root, {
+        ...config,
         duration: 0.25,
-        ease: gsap.defaults().ease
+        ease: gsap.defaults().ease,
+        overwrite: "auto"
       });
     }
-    pulse(from = 0.8, to = 0.6) {
-      gsap.fromTo(this.root, {
-        scale: from
-      }, {
-        scale: to,
+    expand() {
+      this.setState("expand");
+    }
+    pulse() {
+      const target = CURSOR_STATES[this.state].scale * (this.state === "thumbnail" ? 0.8 : 0.75);
+      gsap.to(this.root, {
+        scale: target,
         duration: 0.05,
         yoyo: true,
         repeat: 1,
-        ease: "none"
+        ease: "none",
+        overwrite: "auto",
+        onComplete: () => {
+          gsap.to(this.root, {
+            scale: CURSOR_STATES[this.state].scale,
+            duration: 0.1,
+            ease: gsap.defaults().ease,
+            overwrite: "auto"
+          });
+        }
       });
     }
-    hide(from = 0.1, to = 0.3) {
-      gsap.fromTo(this.root, {
-        scale: from
-      }, {
-        scale: to,
-        autoAlpha: 0,
-        duration: 0.25,
-        ease: gsap.defaults().ease
-      });
+    hide() {
+      this.setState("hide");
     }
-    thumbnail(from = 0.1, to = 1) {
-      this.setLabel(wp.i18n.__("[ Open ]", "mroya-studio"));
-      gsap.fromTo(this.root, {
-        scale: from
-      }, {
-        scale: to,
-        backgroundColor: "rgba(0, 0, 0, 0.3)",
-        duration: 0.25,
-        ease: gsap.defaults().ease
-      });
+    thumbnail() {
+      this.setState("thumbnail");
     }
     reset() {
-      this.setLabel();
-      gsap.to(this.root, {
-        scale: 0.1,
-        backgroundColor: "var(--wp--custom--color--cursor)",
-        autoAlpha: 1,
-        duration: 0.25,
-        ease: gsap.defaults().ease
-      });
-    }
-    /*-------------------------------------------------------
-    State helpers
-    -------------------------------------------------------*/
-    addState(state) {
-      this.root.classList.add(`state--${state}`);
-    }
-    removeState(state) {
-      this.root.classList.remove(`state--${state}`);
+      this.setState("default");
     }
   };
 
   // src/js/animations/magic-cursor/index.js
   function initMagicCursor() {
+    if (!window.gsap?.matchMedia || !window.gsap?.quickTo) return;
     const el = document.querySelector(".magic-cursor");
-    if (!el) return;
-    let mm = gsap.matchMedia();
-    mm.add("(min-width: 960px)", () => {
+    if (!el || el.dataset.magicCursorInitialized) return;
+    el.dataset.magicCursorInitialized = "true";
+    const mm = gsap.matchMedia();
+    mm.add("(min-width: 960px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)", () => {
       const cursor = new MagicCursor(el);
-      bindMagicCursorEvents(cursor);
+      const controller = new AbortController();
+      bindMagicCursorEvents(cursor, controller.signal);
+      return () => {
+        controller.abort();
+        cursor.destroy();
+      };
     });
-    function bindMagicCursorEvents(cursor) {
-      document.querySelectorAll("a:not(.comment-reply-link):not(.post-page-numbers)").forEach((el2) => {
-        if (el2.closest(".wp-block-post-featured-image, .wp-block-button:not(.is-style-more-3):not(.is-style-more-4), .wp-block-query-pagination")) return;
-        el2.addEventListener("mouseenter", () => cursor.expand());
-        el2.addEventListener("mouseleave", () => cursor.reset());
-        el2.addEventListener("click", () => cursor.pulse());
-      });
-      document.querySelectorAll("button, input, textarea, .wp-block-button:not(.is-style-more-3):not(.is-style-more-4) a, .comment-reply-link, .post-page-numbers, .wp-block-query-pagination a").forEach((el2) => {
-        el2.addEventListener("mouseenter", () => cursor.hide());
-        el2.addEventListener("mouseleave", () => cursor.reset());
-      });
-      document.querySelectorAll(".wp-block-post-featured-image a").forEach((el2) => {
-        el2.addEventListener("mouseenter", () => {
-          cursor.thumbnail();
-          cursor.addState("blured");
-        });
-        el2.addEventListener("mouseleave", () => {
-          cursor.reset();
-          cursor.removeState("blured");
-        });
-        el2.addEventListener("click", () => cursor.pulse(1, 0.8));
-      });
+  }
+  function bindMagicCursorEvents(cursor, signal) {
+    const THUMBNAIL_SELECTOR = ".wp-block-post-featured-image a";
+    const HIDE_SELECTOR = 'button, input, textarea, select, summary, label, [contenteditable="true"], [role="button"], .wp-block-button:not(.is-style-more-3):not(.is-style-more-4) a, .comment-reply-link, .post-page-numbers, .wp-block-query-pagination a';
+    const EXPAND_SELECTOR = "a:not(.comment-reply-link):not(.post-page-numbers)";
+    const EXPAND_EXCLUDED = ".wp-block-post-featured-image, .wp-block-button:not(.is-style-more-3):not(.is-style-more-4), .wp-block-query-pagination";
+    let current = null;
+    cursor.onDeactivate = () => {
+      current = null;
+    };
+    function resolveState(target) {
+      if (!target?.closest) return null;
+      const thumbnailEl = target.closest(THUMBNAIL_SELECTOR);
+      if (thumbnailEl) return { el: thumbnailEl, state: "thumbnail" };
+      const hideEl = target.closest(HIDE_SELECTOR);
+      if (hideEl) return { el: hideEl, state: "hide" };
+      const expandEl = target.closest(EXPAND_SELECTOR);
+      if (expandEl && !expandEl.closest(EXPAND_EXCLUDED)) {
+        return { el: expandEl, state: "expand" };
+      }
+      return null;
     }
+    document.addEventListener("pointerover", (e) => {
+      const next = resolveState(e.target);
+      if (next?.el === current?.el && next?.state === current?.state) return;
+      current = next;
+      if (!next) {
+        cursor.reset();
+      } else if (next.state === "thumbnail") {
+        cursor.thumbnail();
+      } else if (next.state === "hide") {
+        cursor.hide();
+      } else {
+        cursor.expand();
+      }
+    }, { passive: true, signal });
+    document.addEventListener("pointerout", (e) => {
+      if (!e.relatedTarget && current) {
+        current = null;
+        cursor.reset();
+      }
+    }, { passive: true, signal });
+    document.addEventListener("click", (e) => {
+      const resolved = resolveState(e.target);
+      if (resolved && resolved.state !== "hide") {
+        cursor.pulse();
+      }
+    }, { passive: true, signal });
   }
 
   // src/js/animations/header.js
@@ -825,8 +905,19 @@
   }
 
   // src/js/animations.js
+  function initMagicCursor2() {
+    try {
+      initMagicCursor();
+    } catch (error) {
+      console.error(error);
+    }
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initMagicCursor2, { once: true });
+  } else {
+    initMagicCursor2();
+  }
   window.addEventListener("load", () => {
-    initMagicCursor();
     headerAnimations();
     footerAnimations();
     error404Animations();
