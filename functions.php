@@ -138,26 +138,30 @@ add_action( 'init', 'mroya_studio_unregister_block_patterns', 999 );
  * @return $query
  */
 function mroya_studio_related_projects( $query, \WP_Block $block ) {
-	$block_context_query = $block->context[ 'query' ];
+	$block_context_query = $block->context['query'] ?? array();
 
-	if ( isset( $block_context_query[ 'blockName' ] ) &&
-		'related-projects' === $block_context_query[ 'blockName' ]
-	) {
-		$current_post_id = get_the_ID();
-		$post_categories = wp_get_post_terms( $current_post_id, 'uk-project_category', array( 'fields' => 'ids' ) );
-
-		if ( ! empty( $post_categories ) ) {
-			$query[ 'tax_query' ] = array(
-				array(
-					'taxonomy' => 'uk-project_category',
-					'field'    => 'term_id',
-					'terms'    => $post_categories,
-				),
-			);
-		}
-
-		$query['post__not_in'] = array( $current_post_id );
+	if ( ( $block_context_query['blockName'] ?? '' ) !== 'related-projects' ) {
+		return $query;
 	}
+
+	$current_post_id = get_the_ID();
+	$post_categories = wp_get_post_terms(
+		$current_post_id,
+		'uk-project_category',
+		array( 'fields' => 'ids' )
+	);
+
+	if ( ! is_wp_error( $post_categories ) && ! empty( $post_categories ) ) {
+		$query['tax_query'] = array(
+			array(
+				'taxonomy' => 'uk-project_category',
+				'field'    => 'term_id',
+				'terms'    => $post_categories,
+			),
+		);
+	}
+
+	$query['post__not_in'] = array( $current_post_id );
 
 	return $query;
 }
