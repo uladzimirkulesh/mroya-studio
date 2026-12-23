@@ -896,30 +896,63 @@
   }
 
   // src/js/animations.js
+  var root = document.documentElement;
+  var animations = [
+    initMagicCursor,
+    headerAnimations,
+    footerAnimations,
+    error404Animations,
+    initGallery,
+    pageArchive,
+    pageContact,
+    pageSingular,
+    projectDescription,
+    scrambleLinks,
+    sectionAbout,
+    sectionAwards,
+    sectionClients,
+    sectionContact,
+    sectionCover,
+    sectionHero,
+    sectionHero2,
+    sectionKeepReading,
+    sectionMission,
+    sectionServices,
+    sectionRecentProjects,
+    sectionRelatedProjects,
+    sectionTeam,
+    sectionTestimonials
+  ];
+  function run(fns) {
+    fns.forEach((fn) => {
+      try {
+        fn();
+      } catch (error) {
+        console.error(error);
+        root.classList.remove("has-animations");
+      }
+    });
+  }
+  function init() {
+    if (!root.classList.contains("has-animations")) return;
+    run(animations);
+  }
+  function whenFontsReady() {
+    if (!document.fonts?.ready) return Promise.resolve();
+    return Promise.race([
+      document.fonts.ready,
+      new Promise((resolve) => setTimeout(resolve, 1e3))
+    ]);
+  }
+  function animate() {
+    whenFontsReady().then(init);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", animate);
+  } else {
+    animate();
+  }
   window.addEventListener("load", () => {
-    initMagicCursor();
-    headerAnimations();
-    footerAnimations();
-    error404Animations();
-    initGallery();
-    pageArchive();
-    pageContact();
-    pageSingular();
-    projectDescription();
-    scrambleLinks();
-    sectionAbout();
-    sectionAwards();
-    sectionClients();
-    sectionContact();
-    sectionCover();
-    sectionHero();
-    sectionHero2();
-    sectionKeepReading();
-    sectionMission();
-    sectionServices();
-    sectionRecentProjects();
-    sectionRelatedProjects();
-    sectionTeam();
-    sectionTestimonials();
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
   });
 })();

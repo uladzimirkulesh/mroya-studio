@@ -1,26 +1,31 @@
 /*-------------------------------------------------------
 Animations
 -------------------------------------------------------*/
-@use "animations/magic-cursor";
-@use "animations/header";
-@use "animations/footer";
-@use "animations/error-404";
-@use "animations/gallery";
-@use "animations/page-archive";
-@use "animations/page-contact";
-@use "animations/page-singular";
-@use "animations/project-description";
-@use "animations/section-about";
-@use "animations/section-awards";
-@use "animations/section-clients";
-@use "animations/section-contact";
-@use "animations/section-cover";
-@use "animations/section-hero";
-@use "animations/section-hero-2";
-@use "animations/section-keep-reading";
-@use "animations/section-mission";
-@use "animations/section-recent-projects";
-@use "animations/section-related-projects";
-@use "animations/section-services";
-@use "animations/section-team";
-@use "animations/section-testimonials";
+@use "sass:meta";
+
+// Hidden start states apply only when the "has-animations" class is set.
+html.has-animations {
+	@include meta.load-css("animations/magic-cursor");
+	@include meta.load-css("animations/header");
+	@include meta.load-css("animations/footer");
+	@include meta.load-css("animations/error-404");
+	@include meta.load-css("animations/gallery");
+	@include meta.load-css("animations/page-archive");
+	@include meta.load-css("animations/page-contact");
+	@include meta.load-css("animations/page-singular");
+	@include meta.load-css("animations/project-description");
+	@include meta.load-css("animations/section-about");
+	@include meta.load-css("animations/section-awards");
+	@include meta.load-css("animations/section-clients");
+	@include meta.load-css("animations/section-contact");
+	@include meta.load-css("animations/section-cover");
+	@include meta.load-css("animations/section-hero");
+	@include meta.load-css("animations/section-hero-2");
+	@include meta.load-css("animations/section-keep-reading");
+	@include meta.load-css("animations/section-mission");
+	@include meta.load-css("animations/section-recent-projects");
+	@include meta.load-css("animations/section-related-projects");
+	@include meta.load-css("animations/section-services");
+	@include meta.load-css("animations/section-team");
+	@include meta.load-css("animations/section-testimonials");
+}
