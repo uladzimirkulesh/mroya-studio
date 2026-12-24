@@ -12,12 +12,25 @@ export function sectionHero2() {
 		// Let's animate
 		const tl = gsap.timeline( { delay: 0.3 } );
 
-		blockTitle && tl.set( blockTitle, { autoAlpha: 1 } );
-		blockText && tl.set( blockText, { autoAlpha: 1 } );
+		if ( blockTitle ) {
+			tl.set( blockTitle, { autoAlpha: 1 } );
+		}
+
+		if ( blockText ) {
+			tl.set( blockText, { autoAlpha: 1 } );
+		}
 
 		// Text animations
-		blockTitle && tl.revealTextLinesMask( blockTitle );
-		blockText && tl.revealTextLinesMask( blockText, '<0.42' );
-		footerElements && tl.fadeInUp( footerElements, { stagger: 0 }, '<0.12' );
+		if ( blockTitle ) {
+			tl.revealTextLinesMask( blockTitle );
+		}
+
+		if ( blockText ) {
+			tl.revealTextLinesMask( blockText, '<0.42' );
+		}
+
+		if ( footerElements ) {
+			tl.fadeInUp( footerElements, { stagger: 0 }, '<0.12' );
+		}
 	} );
 }

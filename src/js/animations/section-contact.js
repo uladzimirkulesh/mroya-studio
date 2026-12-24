@@ -16,15 +16,28 @@ export function sectionContact() {
 				start: ScrollTrigger.defaults().start,
 				toggleActions: 'play none none none',
 				once: true,
-			}
+			},
 		} );
 
-		textPrimary && tl.set( textPrimary, { autoAlpha: 1 } );
-		textSecondary && tl.set( textSecondary, { autoAlpha: 1 } );
+		if ( textPrimary ) {
+			tl.set( textPrimary, { autoAlpha: 1 } );
+		}
+
+		if ( textSecondary ) {
+			tl.set( textSecondary, { autoAlpha: 1 } );
+		}
 
 		// Text animations
-		textPrimary && tl.revealTextLinesMask( textPrimary );
-		textSecondary && tl.revealTextLinesMask( textSecondary, '<0.42' );
-		button && tl.fadeInUp( button, '<0.12' );
+		if ( textPrimary ) {
+			tl.revealTextLinesMask( textPrimary );
+		}
+
+		if ( textSecondary ) {
+			tl.revealTextLinesMask( textSecondary, '<0.42' );
+		}
+
+		if ( button ) {
+			tl.fadeInUp( button, '<0.12' );
+		}
 	} );
 }

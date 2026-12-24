@@ -4,11 +4,8 @@
 Section "Contact"
 -------------------------------------------------------*/
 .section--contact {
-
 	.section__content {
-
 		> * {
-
 			@include mixins.media("break-large", max) {
 				grid-column: span 2;
 			}

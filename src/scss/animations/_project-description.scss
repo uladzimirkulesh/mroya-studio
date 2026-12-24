@@ -1,8 +1,7 @@
 /*-------------------------------------------------------
 Project description
 -------------------------------------------------------*/
-.project-description {
-
+html.has-animations .project-description {
 	&__header .wp-block-heading,
 	&__content > * {
 		visibility: hidden;

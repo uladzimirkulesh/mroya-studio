@@ -22,7 +22,9 @@
     onMove(e) {
       this.xTo(e.clientX);
       this.yTo(e.clientY);
-      if (this.isVisible || this.showTimer) return;
+      if (this.isVisible || this.showTimer) {
+        return;
+      }
       this.showTimer = setTimeout(() => {
         this.root.classList.add("is-active");
         this.isVisible = true;
@@ -50,7 +52,9 @@
     -------------------------------------------------------*/
     setLabel(content = null) {
       this.root.querySelector(".magic-cursor__label")?.remove();
-      if (!content) return;
+      if (!content) {
+        return;
+      }
       const inner = document.createElement("div");
       inner.className = "magic-cursor__label";
       inner.textContent = content;
@@ -135,7 +139,9 @@
   var SELECTOR_LINK_EXCLUDED = ".wp-block-post-featured-image, .wp-block-button:not(.is-style-more-3):not(.is-style-more-4), .wp-block-query-pagination";
   function initMagicCursor() {
     const el = document.querySelector(".magic-cursor");
-    if (!el) return;
+    if (!el) {
+      return;
+    }
     const mm = gsap.matchMedia();
     mm.add(
       "(min-width: 960px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
@@ -150,11 +156,17 @@
     );
   }
   function resolveTarget(node) {
-    if (!(node instanceof Element)) return null;
+    if (!(node instanceof Element)) {
+      return null;
+    }
     const thumbnail = node.closest(SELECTOR_THUMBNAIL);
-    if (thumbnail) return { type: "thumbnail", el: thumbnail };
+    if (thumbnail) {
+      return { type: "thumbnail", el: thumbnail };
+    }
     const hide = node.closest(SELECTOR_HIDE);
-    if (hide) return { type: "hide", el: hide };
+    if (hide) {
+      return { type: "hide", el: hide };
+    }
     const link = node.closest(SELECTOR_LINK);
     if (link && !link.closest(SELECTOR_LINK_EXCLUDED)) {
       return { type: "link", el: link };
@@ -175,21 +187,35 @@
     };
     const leave = ({ type }) => {
       cursor.reset();
-      if (type === "thumbnail") cursor.removeState("blurred");
+      if (type === "thumbnail") {
+        cursor.removeState("blurred");
+      }
     };
     const update = (next) => {
-      if (current?.el === next?.el) return;
-      if (current) leave(current);
-      if (next) enter(next);
+      if (current?.el === next?.el) {
+        return;
+      }
+      if (current) {
+        leave(current);
+      }
+      if (next) {
+        enter(next);
+      }
       current = next;
     };
     const onOver = (e) => update(resolveTarget(e.target));
     const onOut = (e) => {
-      if (!e.relatedTarget) update(null);
+      if (!e.relatedTarget) {
+        update(null);
+      }
     };
     const onClick = () => {
-      if (current?.type === "link") cursor.pulse();
-      if (current?.type === "thumbnail") cursor.pulse(1, 0.8);
+      if (current?.type === "link") {
+        cursor.pulse();
+      }
+      if (current?.type === "thumbnail") {
+        cursor.pulse(1, 0.8);
+      }
     };
     document.addEventListener("mouseover", onOver);
     document.addEventListener("mouseout", onOut);
@@ -205,7 +231,9 @@
   // src/js/animations/header.js
   function headerAnimations() {
     const header = document.querySelector(".header--default");
-    if (!header) return;
+    if (!header) {
+      return;
+    }
     gsap.effects.fadeInDown(header, {
       yPercent: -30,
       delay: 0.3
@@ -240,19 +268,25 @@
   // src/js/animations/footer.js
   function footerAnimations() {
     const footer = document.querySelector(".footer--default");
-    footer && gsap.effects.fadeInUp(footer, {
-      yPercent: 30,
-      delay: 0.3
-    });
+    if (footer) {
+      gsap.effects.fadeInUp(footer, {
+        yPercent: 30,
+        delay: 0.3
+      });
+    }
   }
 
   // src/js/animations/error-404.js
   function error404Animations() {
-    if (!document.body.classList.contains("error404")) return;
+    if (!document.body.classList.contains("error404")) {
+      return;
+    }
     const target = document.querySelector(".error404 main > .wp-block-group");
-    target && gsap.effects.fadeInUp(target, {
-      delay: 0.3
-    });
+    if (target) {
+      gsap.effects.fadeInUp(target, {
+        delay: 0.3
+      });
+    }
   }
 
   // src/js/animations/gallery.js
@@ -281,7 +315,9 @@
 
   // src/js/animations/page-archive.js
   function pageArchive() {
-    if (!document.body.classList.contains("blog") && !document.body.classList.contains("archive") && !document.body.classList.contains("search")) return;
+    if (!document.body.classList.contains("blog") && !document.body.classList.contains("archive") && !document.body.classList.contains("search")) {
+      return;
+    }
     const pageHeader = document.querySelector(".page-header");
     const pageHeaderTitle = pageHeader?.querySelector(".page-header__title");
     const pageHeaderDescription = pageHeader?.querySelector(".page-header__description");
@@ -290,12 +326,22 @@
     const pagination = document.querySelector(".wp-block-query-pagination");
     const noResults = document.querySelector(".wp-block-query-no-results");
     const tl = gsap.timeline({ delay: 0.3 });
-    pageHeaderTitle && tl.set(pageHeaderTitle, { autoAlpha: 1 });
-    pageHeaderDescription && tl.set(pageHeaderDescription, { autoAlpha: 1 });
+    if (pageHeaderTitle) {
+      tl.set(pageHeaderTitle, { autoAlpha: 1 });
+    }
+    if (pageHeaderDescription) {
+      tl.set(pageHeaderDescription, { autoAlpha: 1 });
+    }
     tl.addLabel("start");
-    pageHeaderTitle && tl.revealTextLinesMask(pageHeaderTitle);
-    pageHeaderDescription && tl.revealTextLinesMask(pageHeaderDescription, "<0.42");
-    pageHeaderSearch && tl.fadeInUp(pageHeaderSearch, "<0.42");
+    if (pageHeaderTitle) {
+      tl.revealTextLinesMask(pageHeaderTitle);
+    }
+    if (pageHeaderDescription) {
+      tl.revealTextLinesMask(pageHeaderDescription, "<0.42");
+    }
+    if (pageHeaderSearch) {
+      tl.fadeInUp(pageHeaderSearch, "<0.42");
+    }
     if (posts?.length) {
       tl.call(() => {
         const event = new CustomEvent("archivePostsAnimation", {
@@ -310,18 +356,22 @@
         }
       }, [], "start+=0.24");
     }
-    pagination && tl.call(animatePagination, [pagination]);
-    noResults && tl.fadeInUp(noResults);
-    function animatePosts(posts2) {
-      gsap.effects.fadeInUpBatch(posts2);
+    if (pagination) {
+      tl.call(animatePagination, [pagination]);
     }
-    function animatePagination(pagination2) {
+    if (noResults) {
+      tl.fadeInUp(noResults);
+    }
+    function animatePosts(postsElements) {
+      gsap.effects.fadeInUpBatch(postsElements);
+    }
+    function animatePagination(paginationEl) {
       ScrollTrigger.create({
-        trigger: pagination2,
+        trigger: paginationEl,
         start: ScrollTrigger.defaults().start,
         toggleActions: "play none none none",
         onEnter: () => {
-          gsap.effects.fadeInUp(pagination2, { yPercent: 80 });
+          gsap.effects.fadeInUp(paginationEl, { yPercent: 80 });
         },
         once: true
       });
@@ -336,33 +386,47 @@
       const pageHeaderTitle = pageHeader?.querySelector(".wp-block-heading");
       const columns = page.querySelectorAll(".column--left, .column--right");
       const tl = gsap.timeline({ delay: 0.3 });
-      pageHeaderTitle && tl.set(pageHeaderTitle, { autoAlpha: 1 });
-      pageHeaderTitle && tl.revealTextLinesMask(pageHeaderTitle);
-      columns?.length && tl.fadeInUp(columns, "<0.42");
+      if (pageHeaderTitle) {
+        tl.set(pageHeaderTitle, { autoAlpha: 1 });
+      }
+      if (pageHeaderTitle) {
+        tl.revealTextLinesMask(pageHeaderTitle);
+      }
+      if (columns?.length) {
+        tl.fadeInUp(columns, "<0.42");
+      }
     });
   }
 
   // src/js/animations/page-singular.js
   function pageSingular() {
-    if (!document.body.classList.contains("wp-singular")) return;
+    if (!document.body.classList.contains("wp-singular")) {
+      return;
+    }
     const entry = document.querySelector(".entry");
     const entryElements = entry?.querySelectorAll(".wp-block-post-title, .entry-meta, .wp-block-post-featured-image, .entry-content, .entry-footer");
     const featuredImg = entry?.querySelector(".wp-block-post-featured-image");
     const img = featuredImg?.querySelector("img");
     const comments = document.querySelector(".wp-block-comments");
-    img && gsap.effects.parallax(img, {
-      parent: featuredImg
-    });
+    if (img) {
+      gsap.effects.parallax(img, {
+        parent: featuredImg
+      });
+    }
     const tl = gsap.timeline({ delay: 0.3 });
-    entryElements?.length && tl.fadeInUp(entryElements);
-    comments && tl.call(animateComments, [comments], "<0.7");
-    function animateComments(comments2) {
+    if (entryElements?.length) {
+      tl.fadeInUp(entryElements);
+    }
+    if (comments) {
+      tl.call(animateComments, [comments], "<0.7");
+    }
+    function animateComments(commentsElements) {
       ScrollTrigger.create({
-        trigger: comments2,
+        trigger: commentsElements,
         start: ScrollTrigger.defaults().start,
         toggleActions: "play none none none",
         onEnter: () => {
-          gsap.effects.fadeInUp(comments2);
+          gsap.effects.fadeInUp(commentsElements);
         },
         once: true
       });
@@ -383,8 +447,12 @@
           once: true
         }
       });
-      title && tl.fadeInUp(title);
-      content && tl.fadeInUp(content, "<0.12");
+      if (title) {
+        tl.fadeInUp(title);
+      }
+      if (content) {
+        tl.fadeInUp(content, "<0.12");
+      }
     });
   }
 
@@ -406,7 +474,9 @@
       const sectionTitle = section.querySelector(".section__header .wp-block-heading");
       const sectionText = section.querySelector(".section__text");
       const skillsBlock = section.querySelector(".block--skills");
-      sectionText && gsap.effects.revealTextWords(sectionText);
+      if (sectionText) {
+        gsap.effects.revealTextWords(sectionText);
+      }
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: sectionTitle,
@@ -415,9 +485,15 @@
           once: true
         }
       });
-      sectionTitle && tl.fadeInUp(sectionTitle);
-      sectionText && tl.fadeInUp(sectionText, "<0.12");
-      skillsBlock && tl.call(animateSkillsBlock, [skillsBlock], "<0.12");
+      if (sectionTitle) {
+        tl.fadeInUp(sectionTitle);
+      }
+      if (sectionText) {
+        tl.fadeInUp(sectionText, "<0.12");
+      }
+      if (skillsBlock) {
+        tl.call(animateSkillsBlock, [skillsBlock], "<0.12");
+      }
     });
     function animateSkillsBlock(skillsBlock) {
       const skillsTitle = skillsBlock.querySelector(".wp-block-heading");
@@ -431,30 +507,36 @@
           once: true
         }
       });
-      skillsTitle && tl.fromTo(skillsTitle, {
-        x: "-3rem",
-        autoAlpha: 0
-      }, {
-        x: 0,
-        autoAlpha: 1,
-        duration: gsap.defaults().duration
-      });
-      skillsItems?.length && tl.fromTo(skillsItems, {
-        x: "-3rem",
-        autoAlpha: 0
-      }, {
-        x: 0,
-        autoAlpha: 1,
-        duration: gsap.defaults().duration,
-        stagger: gsap.defaults().stagger
-      }, "<0.12");
-      skillsSeparators?.length && tl.fromTo(skillsSeparators, {
-        width: 0
-      }, {
-        width: "100%",
-        duration: gsap.defaults().duration,
-        stagger: gsap.defaults().stagger
-      }, ">-0.7");
+      if (skillsTitle) {
+        tl.fromTo(skillsTitle, {
+          x: "-3rem",
+          autoAlpha: 0
+        }, {
+          x: 0,
+          autoAlpha: 1,
+          duration: gsap.defaults().duration
+        });
+      }
+      if (skillsItems?.length) {
+        tl.fromTo(skillsItems, {
+          x: "-3rem",
+          autoAlpha: 0
+        }, {
+          x: 0,
+          autoAlpha: 1,
+          duration: gsap.defaults().duration,
+          stagger: gsap.defaults().stagger
+        }, "<0.12");
+      }
+      if (skillsSeparators?.length) {
+        tl.fromTo(skillsSeparators, {
+          width: 0
+        }, {
+          width: "100%",
+          duration: gsap.defaults().duration,
+          stagger: gsap.defaults().stagger
+        }, ">-0.7");
+      }
     }
   }
 
@@ -474,9 +556,15 @@
           once: true
         }
       });
-      sectionTitle && tl.fadeInUp(sectionTitle);
-      awards?.length && tl.fadeInUp(awards, "<0.12");
-      sectionText && tl.fadeInUp(sectionText, ">-0.58");
+      if (sectionTitle) {
+        tl.fadeInUp(sectionTitle);
+      }
+      if (awards?.length) {
+        tl.fadeInUp(awards, "<0.12");
+      }
+      if (sectionText) {
+        tl.fadeInUp(sectionText, ">-0.58");
+      }
     });
   }
 
@@ -501,10 +589,14 @@
         });
       }
       const initClientListAnimations = () => {
-        if (!clientsList1 || !clientsList2) return;
+        if (!clientsList1 || !clientsList2) {
+          return;
+        }
         const clients1 = clientsList1.querySelectorAll(".clients-list__item");
         const clients2 = [...clientsList2.querySelectorAll(".clients-list__item")].reverse();
-        if (!clients1.length || !clients2.length) return;
+        if (!clients1.length || !clients2.length) {
+          return;
+        }
         const contentWidth = section.querySelector(".section__content").getBoundingClientRect().width;
         const list1Width = clientsList1.getBoundingClientRect().width;
         const list2Width = clientsList2.getBoundingClientRect().width;
@@ -608,11 +700,21 @@
           once: true
         }
       });
-      textPrimary && tl.set(textPrimary, { autoAlpha: 1 });
-      textSecondary && tl.set(textSecondary, { autoAlpha: 1 });
-      textPrimary && tl.revealTextLinesMask(textPrimary);
-      textSecondary && tl.revealTextLinesMask(textSecondary, "<0.42");
-      button && tl.fadeInUp(button, "<0.12");
+      if (textPrimary) {
+        tl.set(textPrimary, { autoAlpha: 1 });
+      }
+      if (textSecondary) {
+        tl.set(textSecondary, { autoAlpha: 1 });
+      }
+      if (textPrimary) {
+        tl.revealTextLinesMask(textPrimary);
+      }
+      if (textSecondary) {
+        tl.revealTextLinesMask(textSecondary, "<0.42");
+      }
+      if (button) {
+        tl.fadeInUp(button, "<0.12");
+      }
     });
   }
 
@@ -622,11 +724,15 @@
     sections.forEach((section) => {
       const mediaBlock = section.querySelector(".wp-block-cover");
       const media = mediaBlock?.querySelectorAll("img, video");
-      mediaBlock && gsap.effects.fadeIn(mediaBlock, { delay: 0.3 });
-      media && gsap.effects.parallax(media, {
-        scaleTo: 1,
-        parent: mediaBlock
-      });
+      if (mediaBlock) {
+        gsap.effects.fadeIn(mediaBlock, { delay: 0.3 });
+      }
+      if (media) {
+        gsap.effects.parallax(media, {
+          scaleTo: 1,
+          parent: mediaBlock
+        });
+      }
     });
   }
 
@@ -638,11 +744,21 @@
       const blockText = section.querySelector(".section__block p");
       const footerElements = section.querySelectorAll(".section__footer .wp-block-buttons, .section__footer p");
       const tl = gsap.timeline({ delay: 0.3 });
-      blockTitle && tl.set(blockTitle, { autoAlpha: 1 });
-      blockText && tl.set(blockText, { autoAlpha: 1 });
-      blockTitle && tl.revealTextLinesMask(blockTitle);
-      blockText && tl.revealTextLinesMask(blockText, "<0.42");
-      footerElements && tl.fadeInUp(footerElements, { stagger: 0 }, "<0.12");
+      if (blockTitle) {
+        tl.set(blockTitle, { autoAlpha: 1 });
+      }
+      if (blockText) {
+        tl.set(blockText, { autoAlpha: 1 });
+      }
+      if (blockTitle) {
+        tl.revealTextLinesMask(blockTitle);
+      }
+      if (blockText) {
+        tl.revealTextLinesMask(blockText, "<0.42");
+      }
+      if (footerElements) {
+        tl.fadeInUp(footerElements, { stagger: 0 }, "<0.12");
+      }
     });
   }
 
@@ -654,11 +770,21 @@
       const blockText = section.querySelector(".section__block p");
       const footerElements = section.querySelectorAll(".section__footer .wp-block-buttons, .section__footer p");
       const tl = gsap.timeline({ delay: 0.3 });
-      blockTitle && tl.set(blockTitle, { autoAlpha: 1 });
-      blockText && tl.set(blockText, { autoAlpha: 1 });
-      blockTitle && tl.revealTextLinesMask(blockTitle);
-      blockText && tl.revealTextLinesMask(blockText, "<0.42");
-      footerElements && tl.fadeInUp(footerElements, { stagger: 0 }, "<0.12");
+      if (blockTitle) {
+        tl.set(blockTitle, { autoAlpha: 1 });
+      }
+      if (blockText) {
+        tl.set(blockText, { autoAlpha: 1 });
+      }
+      if (blockTitle) {
+        tl.revealTextLinesMask(blockTitle);
+      }
+      if (blockText) {
+        tl.revealTextLinesMask(blockText, "<0.42");
+      }
+      if (footerElements) {
+        tl.fadeInUp(footerElements, { stagger: 0 }, "<0.12");
+      }
     });
   }
 
@@ -669,8 +795,12 @@
       const sectionHeader = section.querySelector(".section__header");
       const posts = section.querySelectorAll(".wp-block-query .wp-block-post");
       const tl = gsap.timeline({ delay: 0.3 });
-      sectionHeader && tl.call(animateHeader, [sectionHeader]);
-      posts?.length && tl.call(animatePosts, [posts], "<0.12");
+      if (sectionHeader) {
+        tl.call(animateHeader, [sectionHeader]);
+      }
+      if (posts?.length) {
+        tl.call(animatePosts, [posts], "<0.12");
+      }
     });
     function animateHeader(sectionHeader) {
       ScrollTrigger.create({
@@ -705,7 +835,9 @@
       const headingText = heading?.querySelector(".text");
       const list1 = section.querySelector(".section__content .list--first");
       const list2 = section.querySelector(".section__content .list--second");
-      headingText && gsap.effects.revealTextChars(headingText);
+      if (headingText) {
+        gsap.effects.revealTextChars(headingText);
+      }
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: heading,
@@ -714,10 +846,18 @@
           once: true
         }
       });
-      heading && tl.fadeInUp(heading);
-      headingIndent && tl.scrambleText(headingIndent, "<");
-      list1 && tl.call(animateList1, [list1], "<");
-      list2 && tl.call(animateList2, [list2], "<0.12");
+      if (heading) {
+        tl.fadeInUp(heading);
+      }
+      if (headingIndent) {
+        tl.scrambleText(headingIndent, "<");
+      }
+      if (list1) {
+        tl.call(animateList1, [list1], "<");
+      }
+      if (list2) {
+        tl.call(animateList2, [list2], "<0.12");
+      }
     });
     function animateList1(list1) {
       gsap.effects.fadeInUp(list1, { clearProps: false });
@@ -753,15 +893,21 @@
           once: true
         }
       });
-      headerTexts?.length && tl.fadeInUp(headerTexts, { stagger: 0 });
-      servicesList && tl.call(animateServicesList, [servicesList], "<");
+      if (headerTexts?.length) {
+        tl.fadeInUp(headerTexts, { stagger: 0 });
+      }
+      if (servicesList) {
+        tl.call(animateServicesList, [servicesList], "<");
+      }
     });
     function animateServicesList(servicesList) {
       const items = servicesList.querySelectorAll(".services-list__item");
       const tl = gsap.timeline();
-      items?.length && items.forEach((item) => {
-        tl.call(animateItem, [item], "<0.48");
-      });
+      if (items?.length) {
+        items.forEach((item) => {
+          tl.call(animateItem, [item], "<0.48");
+        });
+      }
     }
     function animateItem(item) {
       const separator = item.querySelector(".item__separator");
@@ -777,19 +923,33 @@
           once: true
         }
       });
-      itemTitle && tl.set(itemTitle, { autoAlpha: 1 });
-      itemDescription && tl.set(itemDescription, { autoAlpha: 1 });
-      separator && tl.fromTo(separator, {
-        width: 0
-      }, {
-        width: "100%",
-        duration: gsap.defaults().duration,
-        stagger: gsap.defaults().stagger
-      });
-      itemNumber && tl.fadeInUp(itemNumber, "<0.12");
-      itemTitle && tl.revealTextLinesMask(itemTitle, "<");
-      itemDescription && tl.revealTextLinesMask(itemDescription, "<0.24");
-      itemTags && tl.fadeInUp(itemTags, ">-0.72");
+      if (itemTitle) {
+        tl.set(itemTitle, { autoAlpha: 1 });
+      }
+      if (itemDescription) {
+        tl.set(itemDescription, { autoAlpha: 1 });
+      }
+      if (separator) {
+        tl.fromTo(separator, {
+          width: 0
+        }, {
+          width: "100%",
+          duration: gsap.defaults().duration,
+          stagger: gsap.defaults().stagger
+        });
+      }
+      if (itemNumber) {
+        tl.fadeInUp(itemNumber, "<0.12");
+      }
+      if (itemTitle) {
+        tl.revealTextLinesMask(itemTitle, "<");
+      }
+      if (itemDescription) {
+        tl.revealTextLinesMask(itemDescription, "<0.24");
+      }
+      if (itemTags) {
+        tl.fadeInUp(itemTags, ">-0.72");
+      }
     }
   }
 
@@ -809,10 +969,18 @@
           once: true
         }
       });
-      headerTexts?.length && tl.fadeInUp(headerTexts, { stagger: 0 });
-      posts?.length && tl.call(animatePosts, [posts], "<0.12");
-      noResults && tl.fadeInUp(noResults, "<0.12");
-      button && tl.fadeInUp(button, "<0.42");
+      if (headerTexts?.length) {
+        tl.fadeInUp(headerTexts, { stagger: 0 });
+      }
+      if (posts?.length) {
+        tl.call(animatePosts, [posts], "<0.12");
+      }
+      if (noResults) {
+        tl.fadeInUp(noResults, "<0.12");
+      }
+      if (button) {
+        tl.fadeInUp(button, "<0.42");
+      }
     });
     function animatePosts(posts) {
       gsap.effects.fadeInUpBatch(posts);
@@ -833,8 +1001,12 @@
           once: true
         }
       });
-      sectionHeader && tl.fadeInUp(sectionHeader);
-      projects?.length && tl.fadeInUp(projects, "<0.12");
+      if (sectionHeader) {
+        tl.fadeInUp(sectionHeader);
+      }
+      if (projects?.length) {
+        tl.fadeInUp(projects, "<0.12");
+      }
     });
   }
 
@@ -846,7 +1018,9 @@
       const teamBlock = section.querySelector(".team__members");
       const members = teamBlock?.children;
       const tl = gsap.timeline({ delay: 0.3 });
-      sectionHeader && tl.call(animateHeader, [sectionHeader]);
+      if (sectionHeader) {
+        tl.call(animateHeader, [sectionHeader]);
+      }
       if (teamBlock && members.length) {
         tl.call(animateMembers, [teamBlock, members], "<0.12");
       }
@@ -890,8 +1064,12 @@
           once: true
         }
       });
-      sectionTitle && tl.fadeInUp(sectionTitle);
-      testimonialsItems?.length && tl.fadeInUp(testimonialsItems, "<0.12");
+      if (sectionTitle) {
+        tl.fadeInUp(sectionTitle);
+      }
+      if (testimonialsItems?.length) {
+        tl.fadeInUp(testimonialsItems, "<0.12");
+      }
     });
   }
 
@@ -934,11 +1112,15 @@
     });
   }
   function init() {
-    if (!root.classList.contains("has-animations")) return;
+    if (!root.classList.contains("has-animations")) {
+      return;
+    }
     run(animations);
   }
   function whenFontsReady() {
-    if (!document.fonts?.ready) return Promise.resolve();
+    if (!document.fonts?.ready) {
+      return Promise.resolve();
+    }
     return Promise.race([
       document.fonts.ready,
       new Promise((resolve) => setTimeout(resolve, 1e3))
@@ -953,6 +1135,8 @@
     animate();
   }
   window.addEventListener("load", () => {
-    if (window.ScrollTrigger) ScrollTrigger.refresh();
+    if (window.ScrollTrigger) {
+      ScrollTrigger.refresh();
+    }
   });
 })();

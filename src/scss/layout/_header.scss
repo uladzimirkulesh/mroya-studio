@@ -4,22 +4,16 @@
 Header
 -------------------------------------------------------*/
 .header--default {
-
 	> .wp-block-group.is-layout-grid {
-
 		@include mixins.media("break-wide", max) {
 			grid-template-columns: 1fr auto;
 		}
 	}
 
 	.wp-block-navigation {
-
 		.wp-block-navigation__container {
-
 			> .wp-block-navigation-item {
-
 				&:nth-last-child(1 of .wp-block-navigation-item) {
-
 					@include mixins.media("break-large") {
 						margin-left: auto;
 					}

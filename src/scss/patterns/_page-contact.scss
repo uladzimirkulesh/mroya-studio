@@ -4,9 +4,7 @@
 Contact page
 -------------------------------------------------------*/
 .page--contact {
-
 	.page__header {
-
 		.wp-block-heading {
 			position: relative;
 			left: -0.35vw;
@@ -22,7 +20,6 @@ Contact page
 	}
 
 	.page__block--contact {
-
 		@include mixins.media("break-mobile", max) {
 			padding: 1.5rem !important;
 		}

@@ -3,7 +3,9 @@ Header animations
 -------------------------------------------------------*/
 export function headerAnimations() {
 	const header = document.querySelector( '.header--default' );
-	if ( ! header ) return;
+	if ( ! header ) {
+		return;
+	}
 
 	// Let's animate
 	gsap.effects.fadeInDown( header, {

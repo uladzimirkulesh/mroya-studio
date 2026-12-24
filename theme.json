@@ -432,32 +432,32 @@
 	"customTemplates": [
 		{
 			"name": "blank",
-			"postTypes": [ "page" ],
+			"postTypes": ["page"],
 			"title": "Blank template"
 		},
 		{
 			"name": "blank-2",
-			"postTypes": [ "page" ],
+			"postTypes": ["page"],
 			"title": "Blank template (style 2)"
 		},
 		{
 			"name": "single-uk-project",
-			"postTypes": [ "none" ],
+			"postTypes": ["none"],
 			"title": "Single projects"
 		},
 		{
 			"name": "archive-uk-project",
-			"postTypes": [ "none" ],
+			"postTypes": ["none"],
 			"title": "Portfolio"
 		},
 		{
 			"name": "taxonomy-uk-project_category",
-			"postTypes": [ "none" ],
+			"postTypes": ["none"],
 			"title": "Portfolio category archive"
 		},
 		{
 			"name": "taxonomy-uk-project_tag",
-			"postTypes": [ "none" ],
+			"postTypes": ["none"],
 			"title": "Portfolio tag archive"
 		}
 	]

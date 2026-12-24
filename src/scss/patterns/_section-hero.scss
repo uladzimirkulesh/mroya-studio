@@ -4,11 +4,8 @@
 Section "Hero"
 -------------------------------------------------------*/
 .section--hero {
-
 	.section {
-
 		&__block {
-
 			@include mixins.media("break-large", max) {
 				grid-column: span 2;
 			}
@@ -24,13 +21,11 @@ Section "Hero"
 		}
 
 		&__footer {
-
 			@include mixins.media("break-large", max) {
 				grid-template-columns: 1fr;
 			}
 
 			.wp-block-buttons {
-
 				@include mixins.media("break-large", max) {
 					display: none;
 				}
@@ -44,7 +39,6 @@ Section "Hero"
 				line-height: var(--wp--style--block-gap);
 
 				&.local-time {
-
 					@include mixins.media("break-mobile", max) {
 						display: none;
 					}
@@ -58,7 +52,6 @@ Section "Hero"
 Animation for dots
 */
 .wp-block-heading {
-
 	.dot {
 		opacity: 0;
 

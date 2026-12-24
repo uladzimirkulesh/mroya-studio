@@ -10,7 +10,9 @@ Init Magic Cursor
 -------------------------------------------------------*/
 export function initMagicCursor() {
 	const el = document.querySelector( '.magic-cursor' );
-	if ( ! el ) return;
+	if ( ! el ) {
+		return;
+	}
 
 	const mm = gsap.matchMedia();
 
@@ -26,7 +28,7 @@ export function initMagicCursor() {
 				unbind();
 				cursor.destroy();
 			};
-		}
+		},
 	);
 }
 
@@ -34,13 +36,19 @@ export function initMagicCursor() {
 Resolve what the pointer is over
 -------------------------------------------------------*/
 function resolveTarget( node ) {
-	if ( ! ( node instanceof Element ) ) return null;
+	if ( ! ( node instanceof Element ) ) {
+		return null;
+	}
 
 	const thumbnail = node.closest( SELECTOR_THUMBNAIL );
-	if ( thumbnail ) return { type: 'thumbnail', el: thumbnail };
+	if ( thumbnail ) {
+		return { type: 'thumbnail', el: thumbnail };
+	}
 
 	const hide = node.closest( SELECTOR_HIDE );
-	if ( hide ) return { type: 'hide', el: hide };
+	if ( hide ) {
+		return { type: 'hide', el: hide };
+	}
 
 	const link = node.closest( SELECTOR_LINK );
 	if ( link && ! link.closest( SELECTOR_LINK_EXCLUDED ) ) {
@@ -69,14 +77,22 @@ function bindMagicCursorEvents( cursor ) {
 
 	const leave = ( { type } ) => {
 		cursor.reset();
-		if ( type === 'thumbnail' ) cursor.removeState( 'blurred' );
+		if ( type === 'thumbnail' ) {
+			cursor.removeState( 'blurred' );
+		}
 	};
 
 	const update = ( next ) => {
-		if ( current?.el === next?.el ) return;
+		if ( current?.el === next?.el ) {
+			return;
+		}
 
-		if ( current ) leave( current );
-		if ( next ) enter( next );
+		if ( current ) {
+			leave( current );
+		}
+		if ( next ) {
+			enter( next );
+		}
 
 		current = next;
 	};
@@ -85,12 +101,18 @@ function bindMagicCursorEvents( cursor ) {
 
 	// The pointer left the document: reset the current state.
 	const onOut = ( e ) => {
-		if ( ! e.relatedTarget ) update( null );
+		if ( ! e.relatedTarget ) {
+			update( null );
+		}
 	};
 
 	const onClick = () => {
-		if ( current?.type === 'link' ) cursor.pulse();
-		if ( current?.type === 'thumbnail' ) cursor.pulse( 1, 0.8 );
+		if ( current?.type === 'link' ) {
+			cursor.pulse();
+		}
+		if ( current?.type === 'thumbnail' ) {
+			cursor.pulse( 1, 0.8 );
+		}
 	};
 
 	document.addEventListener( 'mouseover', onOver );

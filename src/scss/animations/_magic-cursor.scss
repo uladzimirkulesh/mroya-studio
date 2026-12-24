@@ -3,7 +3,7 @@
 /*-------------------------------------------------------
 Magic cursor
 -------------------------------------------------------*/
-.magic-cursor {
+html.has-animations .magic-cursor {
 	position: fixed;
 	top: 0;
 	left: 0;
@@ -22,7 +22,6 @@ Magic cursor
 	opacity: 0;
 
 	&.is-active {
-
 		@include mixins.media("break-large") {
 			display: flex;
 			justify-content: center;
@@ -32,20 +31,19 @@ Magic cursor
 	}
 
 	&.state {
-
 		&--blurred {
 			mix-blend-mode: unset;
 			backdrop-filter: blur(5px);
 
-				.magic-cursor__label {
-					color: #fff;
-					font-size: var(--wp--preset--font-size--x-small);
-					font-family: var(--wp--preset--font-family--font-monospace);
-					font-weight: 500;
-					text-transform: uppercase;
-					line-height: 1;
-					letter-spacing: 0;
-				}
+			.magic-cursor__label {
+				color: #fff;
+				font-size: var(--wp--preset--font-size--x-small);
+				font-family: var(--wp--preset--font-family--font-monospace);
+				font-weight: 500;
+				text-transform: uppercase;
+				line-height: 1;
+				letter-spacing: 0;
+			}
 		}
 	}
 

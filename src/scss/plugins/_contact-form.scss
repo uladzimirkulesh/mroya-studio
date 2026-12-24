@@ -39,9 +39,7 @@ Contact Form 7
 }
 
 .wpcf7 {
-
 	&__email {
-
 		@include mixins.media("break-small") {
 			grid-column: 1 / 2;
 		}
@@ -56,7 +54,6 @@ Contact Form 7
 	}
 
 	&__phone {
-
 		@include mixins.media("break-small") {
 			grid-column: 2 / 3;
 		}
@@ -71,10 +68,10 @@ Contact Form 7
 	}
 
 	form {
-
 		.wpcf7-response-output {
 			margin: var(--wp--style--block-gap) 0 0;
-			padding: calc(var(--wp--style--block-gap) / 2) var(--wp--style--block-gap);
+			padding: calc(var(--wp--style--block-gap) / 2)
+				var(--wp--style--block-gap);
 			color: var(--wp--preset--color--contrast);
 			text-align: center;
 

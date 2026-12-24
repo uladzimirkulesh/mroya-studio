@@ -2,7 +2,9 @@
   // src/js/helpers/local-time.js
   function localTime() {
     const elements = document.querySelectorAll(".local-time");
-    if (!elements.length) return;
+    if (!elements.length) {
+      return;
+    }
     elements.forEach((el) => {
       const zone = el.id || "Europe/Prague";
       const now = /* @__PURE__ */ new Date();

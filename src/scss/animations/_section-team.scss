@@ -1,8 +1,7 @@
 /*-------------------------------------------------------
 Section "Team"
 -------------------------------------------------------*/
-.section--team {
-
+html.has-animations .section--team {
 	.section__header,
 	.team__members > * {
 		visibility: hidden;

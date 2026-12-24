@@ -7,7 +7,6 @@ Section "Clients"
 	width: 100vw;
 
 	.clients-list {
-
 		&__item {
 			min-width: 60vw;
 			aspect-ratio: 4/3;
@@ -34,7 +33,6 @@ Section "Clients"
 
 			.wp-block-image,
 			.wp-block-image a {
-
 				body:not(.editor-styles-wrapper) & {
 					width: 100%;
 					height: 100%;
@@ -45,7 +43,6 @@ Section "Clients"
 			}
 
 			.wp-block-image {
-
 				img {
 					opacity: 0.6;
 					transition: all 0.25s ease-in-out;
@@ -53,11 +50,9 @@ Section "Clients"
 			}
 
 			.wp-block-image a {
-
 				&:hover,
 				&:focus,
 				&:active {
-
 					img {
 						opacity: 1;
 						transform: scale(1.1);

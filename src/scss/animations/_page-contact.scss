@@ -1,8 +1,7 @@
 /*-------------------------------------------------------
 Page "Contact"
 -------------------------------------------------------*/
-.page--contact {
-
+html.has-animations .page--contact {
 	.page__header .wp-block-heading,
 	.column--left,
 	.column--right {
@@ -10,7 +9,6 @@ Page "Contact"
 	}
 
 	.page__header .wp-block-heading {
-
 		.line {
 			margin-bottom: -0.1em;
 		}

@@ -30,7 +30,9 @@ export class MagicCursor {
 		this.xTo( e.clientX );
 		this.yTo( e.clientY );
 
-		if ( this.isVisible || this.showTimer ) return;
+		if ( this.isVisible || this.showTimer ) {
+			return;
+		}
 
 		// Show the cursor once, after it has been positioned.
 		this.showTimer = setTimeout( () => {
@@ -66,7 +68,9 @@ export class MagicCursor {
 	-------------------------------------------------------*/
 	setLabel( content = null ) {
 		this.root.querySelector( '.magic-cursor__label' )?.remove();
-		if ( ! content ) return;
+		if ( ! content ) {
+			return;
+		}
 
 		const inner = document.createElement( 'div' );
 		inner.className = 'magic-cursor__label';

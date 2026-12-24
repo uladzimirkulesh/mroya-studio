@@ -12,13 +12,14 @@ Query
 Query Item
 -------------------------------------------------------*/
 .wp-block-query {
-
 	.wp-block-post {
-
 		&:not(.has-post-thumbnail):not(.uk-project) {
 			align-self: self-start;
 			padding: var(--wp--preset--spacing--10);
-			background-color: var(--wp--custom--color--card--background, var(--wp--preset--color--base));
+			background-color: var(
+				--wp--custom--color--card--background,
+				var(--wp--preset--color--base)
+			);
 			border-radius: var(--wp--custom--border--radius--normal);
 		}
 	}

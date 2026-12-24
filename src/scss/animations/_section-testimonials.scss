@@ -1,8 +1,7 @@
 /*-------------------------------------------------------
 Section "Testimonials"
 -------------------------------------------------------*/
-.section--testimonials {
-
+html.has-animations .section--testimonials {
 	.section__header .wp-block-heading,
 	.testimonials__item {
 		visibility: hidden;

@@ -12,7 +12,9 @@ export function sectionMission() {
 		const list2 = section.querySelector( '.section__content .list--second' );
 
 		// Let's animate
-		headingText && gsap.effects.revealTextChars( headingText );
+		if ( headingText ) {
+			gsap.effects.revealTextChars( headingText );
+		}
 
 		const tl = gsap.timeline( {
 			scrollTrigger: {
@@ -20,16 +22,26 @@ export function sectionMission() {
 				start: ScrollTrigger.defaults().start,
 				toggleActions: 'play none none none',
 				once: true,
-			}
+			},
 		} );
 
 		// Heading animations
-		heading && tl.fadeInUp( heading );
-		headingIndent && tl.scrambleText( headingIndent, '<' )
+		if ( heading ) {
+			tl.fadeInUp( heading );
+		}
+
+		if ( headingIndent ) {
+			tl.scrambleText( headingIndent, '<' );
+		}
 
 		// Lists animations
-		list1 && tl.call( animateList1, [ list1 ], '<' );
-		list2 && tl.call( animateList2, [ list2 ], '<0.12' );
+		if ( list1 ) {
+			tl.call( animateList1, [ list1 ], '<' );
+		}
+
+		if ( list2 ) {
+			tl.call( animateList2, [ list2 ], '<0.12' );
+		}
 	} );
 
 	// Animate list 1 block

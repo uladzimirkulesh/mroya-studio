@@ -1,10 +1,8 @@
 /*-------------------------------------------------------
 Section "Contact"
 -------------------------------------------------------*/
-.section--contact {
-
+html.has-animations .section--contact {
 	.section__content {
-
 		.text--primary,
 		.text--secondary,
 		.wp-block-buttons {
@@ -12,7 +10,6 @@ Section "Contact"
 		}
 
 		.text--primary {
-
 			.line {
 				margin-bottom: -0.1em;
 			}

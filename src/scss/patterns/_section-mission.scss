@@ -4,13 +4,9 @@
 Section "Mission"
 -------------------------------------------------------*/
 .section--mission {
-
 	.section {
-
 		&__header {
-
 			.wp-block-heading.has-span-indent {
-
 				.indent {
 					color: var(--wp--preset--color--contrast-3);
 					font-family: var(--wp--preset--font-family--font-monospace);
@@ -47,7 +43,6 @@ Section "Mission"
 	}
 
 	.list {
-
 		&--first {
 			@include mixins.media("break-mobile", max) {
 				grid-column: span 2;
@@ -63,7 +58,6 @@ Section "Mission"
 		}
 
 		&--second {
-
 			@include mixins.media("break-mobile", max) {
 				grid-column: 2;
 				grid-row: 2;

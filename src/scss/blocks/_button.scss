@@ -4,7 +4,6 @@ Button
 
 // Style "External"
 .wp-block-button.is-style-external {
-
 	> .wp-block-button__link {
 		text-underline-offset: 0.25em;
 		text-decoration-color: transparent;
@@ -28,9 +27,7 @@ Button
 
 // Style "More 3"
 .wp-block-button.is-style-more-3 {
-
 	> .wp-block-button__link {
-
 		&::after {
 			transition: all 0.35s ease-in-out;
 		}
@@ -38,7 +35,6 @@ Button
 		&:hover,
 		&:focus,
 		&:active {
-
 			&::after {
 				transform: translateX(0.25rem);
 			}
@@ -52,7 +48,6 @@ Button
 
 // Style "More 4"
 .wp-block-button.is-style-more-4 {
-
 	> .wp-block-button__link {
 		text-underline-offset: 0.15em;
 		text-decoration-color: currentColor;
@@ -81,9 +76,7 @@ Button
 
 // Style "Down"
 .wp-block-button.is-style-down {
-
 	> .wp-block-button__link {
-
 		&::after {
 			transition: all 0.35s ease-in-out;
 		}
@@ -91,7 +84,6 @@ Button
 		&:hover,
 		&:focus,
 		&:active {
-
 			&::before {
 				animation: 0.35s iconArrowDown ease-out;
 			}
@@ -105,7 +97,6 @@ Button
 
 // Animation for arrow down icon
 @keyframes iconArrowDown {
-
 	0% {
 		transform: translateY(0);
 		opacity: 1;

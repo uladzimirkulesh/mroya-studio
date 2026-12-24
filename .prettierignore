@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Third-party libraries
+vendor/
+vendors/
+
+# Build files
+assets/
+/style.css
+/style.min.css
+
+# JavaScript source files (handled by ESLint)
+src/js/
+/build.js
+/.prettierrc.cjs
+/eslint.config.mjs
+
+# HTML templates
+templates/

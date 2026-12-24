@@ -12,12 +12,18 @@ export function pageContact() {
 		// Let's animate
 		const tl = gsap.timeline( { delay: 0.3 } );
 
-		pageHeaderTitle && tl.set( pageHeaderTitle, { autoAlpha: 1 } );
+		if ( pageHeaderTitle ) {
+			tl.set( pageHeaderTitle, { autoAlpha: 1 } );
+		}
 
 		// Page header animations
-		pageHeaderTitle && tl.revealTextLinesMask( pageHeaderTitle );
+		if ( pageHeaderTitle ) {
+			tl.revealTextLinesMask( pageHeaderTitle );
+		}
 
 		// Columns animations
-		columns?.length && tl.fadeInUp( columns, '<0.42' );
+		if ( columns?.length ) {
+			tl.fadeInUp( columns, '<0.42' );
+		}
 	} );
 }

@@ -15,11 +15,16 @@ export function projectDescription() {
 				start: ScrollTrigger.defaults().start,
 				toggleActions: 'play none none none',
 				once: true,
-			}
+			},
 		} );
 
 		// Elements animations
-		title && tl.fadeInUp( title );
-		content && tl.fadeInUp( content, '<0.12' );
+		if ( title ) {
+			tl.fadeInUp( title );
+		}
+
+		if ( content ) {
+			tl.fadeInUp( content, '<0.12' );
+		}
 	} );
 }

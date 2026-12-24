@@ -16,13 +16,17 @@ export function sectionTestimonials() {
 				start: ScrollTrigger.defaults().start,
 				toggleActions: 'play none none none',
 				once: true,
-			}
+			},
 		} );
 
 		// Section title animations
-		sectionTitle && tl.fadeInUp( sectionTitle );
+		if ( sectionTitle ) {
+			tl.fadeInUp( sectionTitle );
+		}
 
 		// Testimonials items animations
-		testimonialsItems?.length && tl.fadeInUp( testimonialsItems, '<0.12' );
+		if ( testimonialsItems?.length ) {
+			tl.fadeInUp( testimonialsItems, '<0.12' );
+		}
 	} );
 }

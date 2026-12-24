@@ -17,20 +17,28 @@ export function sectionRecentProjects() {
 				start: ScrollTrigger.defaults().start,
 				toggleActions: 'play none none none',
 				once: true,
-			}
+			},
 		} );
 
 		// Text animations
-		headerTexts?.length && tl.fadeInUp( headerTexts, { stagger: 0 } );
+		if ( headerTexts?.length ) {
+			tl.fadeInUp( headerTexts, { stagger: 0 } );
+		}
 
 		// Posts animations
-		posts?.length && tl.call( animatePosts, [ posts ], '<0.12' );
+		if ( posts?.length ) {
+			tl.call( animatePosts, [ posts ], '<0.12' );
+		}
 
 		// No results animations
-		noResults && tl.fadeInUp( noResults, '<0.12' );
+		if ( noResults ) {
+			tl.fadeInUp( noResults, '<0.12' );
+		}
 
 		// Button animations
-		button && tl.fadeInUp( button, '<0.42' );
+		if ( button ) {
+			tl.fadeInUp( button, '<0.42' );
+		}
 	} );
 
 	// Animate posts

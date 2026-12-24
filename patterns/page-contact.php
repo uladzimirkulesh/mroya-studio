@@ -43,21 +43,27 @@
 					<!-- wp:group {"style":{"spacing":{"blockGap":"0"},"typography":{"fontStyle":"normal","fontWeight":"500","letterSpacing":"-0.01em"}},"layout":{"type":"default"}} -->
 					<div class="wp-block-group" style="font-style:normal;font-weight:500;letter-spacing:-0.01em">
 						<!-- wp:paragraph -->
-						<p><?php
-						printf(
-							/* translators: "Contact phone" text. */
-							esc_html__( 'Phone: %s', 'mroya-studio' ),
-							'<a href="' . esc_url( __( 'tel:44209555014', 'mroya-studio' ) ) . '">+44 209 555 014</a>' )
-						?></p>
+						<p>
+							<?php
+							printf(
+								/* translators: "Contact phone" text. */
+								esc_html__( 'Phone: %s', 'mroya-studio' ),
+								'<a href="' . esc_url( __( 'tel:44209555014', 'mroya-studio' ) ) . '">+44 209 555 014</a>'
+							)
+							?>
+						</p>
 						<!-- /wp:paragraph -->
 
 						<!-- wp:paragraph -->
-						<p><?php
-						printf(
-							/* translators: "Contact mail" text. */
-							esc_html__( 'Email: %s', 'mroya-studio' ),
-							'<a href="' . esc_url( __( 'mailto:info@mroya.com', 'mroya-studio' ) ) . '">info@mroya.com</a>' )
-						?></p>
+						<p>
+							<?php
+							printf(
+								/* translators: "Contact mail" text. */
+								esc_html__( 'Email: %s', 'mroya-studio' ),
+								'<a href="' . esc_url( __( 'mailto:info@mroya.com', 'mroya-studio' ) ) . '">info@mroya.com</a>'
+							)
+							?>
+						</p>
 						<!-- /wp:paragraph -->
 					</div>
 					<!-- /wp:group -->

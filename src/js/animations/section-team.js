@@ -13,7 +13,9 @@ export function sectionTeam() {
 		const tl = gsap.timeline( { delay: 0.3 } );
 
 		// Section header animations
-		sectionHeader && tl.call( animateHeader, [ sectionHeader ] );
+		if ( sectionHeader ) {
+			tl.call( animateHeader, [ sectionHeader ] );
+		}
 
 		// Team animations
 		if ( teamBlock && members.length ) {

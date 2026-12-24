@@ -4,13 +4,9 @@
 Projects grid layout (style 1)
 -------------------------------------------------------*/
 .wp-block-query {
-
 	.is-layout-projects-grid--1 {
-
 		.wp-block-post {
-
 			&:nth-child(2n-1) {
-
 				.wp-block-post-featured-image img {
 					aspect-ratio: 1 !important;
 				}

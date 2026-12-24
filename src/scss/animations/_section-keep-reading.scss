@@ -1,8 +1,7 @@
 /*-------------------------------------------------------
 Section "Keep Reading"
 -------------------------------------------------------*/
-.section--keep-reading {
-
+html.has-animations .section--keep-reading {
 	.section__header,
 	.wp-block-query .wp-block-post {
 		visibility: hidden;

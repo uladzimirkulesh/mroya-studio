@@ -15,13 +15,17 @@ export function sectionRelatedProjects() {
 				start: ScrollTrigger.defaults().start,
 				toggleActions: 'play none none none',
 				once: true,
-			}
+			},
 		} );
 
 		// Section header animations
-		sectionHeader && tl.fadeInUp( sectionHeader );
+		if ( sectionHeader ) {
+			tl.fadeInUp( sectionHeader );
+		}
 
 		// Projects animations
-		projects?.length && tl.fadeInUp( projects, '<0.12' );
+		if ( projects?.length ) {
+			tl.fadeInUp( projects, '<0.12' );
+		}
 	} );
 }

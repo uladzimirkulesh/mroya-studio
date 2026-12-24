@@ -1,6 +1,4 @@
 /* src/scss/animations.scss */
-html.has-animations {
-}
 html.has-animations .magic-cursor {
   position: fixed;
   top: 0;
@@ -41,27 +39,17 @@ html.has-animations .magic-cursor.state--blurred .magic-cursor__label {
 html.has-animations .magic-cursor__label {
   display: block;
 }
-html.has-animations {
-}
 html.has-animations .header--default {
   visibility: hidden;
-}
-html.has-animations {
 }
 html.has-animations .footer--default {
   visibility: hidden;
 }
-html.has-animations {
-}
 html.has-animations .error404 main > .wp-block-group {
   visibility: hidden;
 }
-html.has-animations {
-}
 html.has-animations .gallery .wp-block-image img {
   visibility: hidden;
-}
-html.has-animations {
 }
 html.has-animations .page-header__title,
 html.has-animations .page-header__description,
@@ -85,8 +73,6 @@ html.has-animations .page-header__title .line {
 html.has-animations .page-header__title .word {
   padding-bottom: 0.1em;
 }
-html.has-animations {
-}
 html.has-animations .page--contact .page__header .wp-block-heading,
 html.has-animations .page--contact .column--left,
 html.has-animations .page--contact .column--right {
@@ -97,8 +83,6 @@ html.has-animations .page--contact .page__header .wp-block-heading .line {
 }
 html.has-animations .page--contact .page__header .wp-block-heading .word {
   padding-bottom: 0.1em;
-}
-html.has-animations {
 }
 html.has-animations .wp-singular .entry .wp-block-post-title,
 html.has-animations .wp-singular .entry .entry-meta,
@@ -113,13 +97,9 @@ html.has-animations .wp-singular .entry .wp-block-post-featured-image img {
 html.has-animations .wp-singular .wp-block-comments {
   visibility: hidden;
 }
-html.has-animations {
-}
 html.has-animations .project-description__header .wp-block-heading,
 html.has-animations .project-description__content > * {
   visibility: hidden;
-}
-html.has-animations {
 }
 html.has-animations .section--about .section__header .wp-block-heading,
 html.has-animations .section--about .section__text,
@@ -134,21 +114,15 @@ html.has-animations .section--about .block--skills > .wp-block-heading,
 html.has-animations .section--about .block--skills .skills-list__item {
   transform: translate(-3rem);
 }
-html.has-animations {
-}
 html.has-animations .section--awards .section__header .wp-block-heading,
 html.has-animations .section--awards .block--awards > *,
 html.has-animations .section--awards .section__footer .section__text {
   visibility: hidden;
 }
-html.has-animations {
-}
 html.has-animations .section--clients .section__header .wp-block-heading,
 html.has-animations .section--clients .clients-list--1 .clients-list__item,
 html.has-animations .section--clients .clients-list--2 .clients-list__item {
   visibility: hidden;
-}
-html.has-animations {
 }
 html.has-animations .section--contact .section__content .text--primary,
 html.has-animations .section--contact .section__content .text--secondary,
@@ -161,8 +135,6 @@ html.has-animations .section--contact .section__content .text--primary .line {
 html.has-animations .section--contact .section__content .text--primary .word {
   padding-bottom: 0.1em;
 }
-html.has-animations {
-}
 html.has-animations .section--cover .wp-block-cover {
   visibility: hidden;
 }
@@ -170,8 +142,6 @@ html.has-animations .section--cover .wp-block-cover .wp-block-cover__image-backg
 html.has-animations .section--cover .wp-block-cover .wp-block-cover__video-background {
   opacity: inherit;
   transform: scale(1.05);
-}
-html.has-animations {
 }
 html.has-animations .section--hero .section__block .wp-block-heading,
 html.has-animations .section--hero .section__block p,
@@ -185,8 +155,6 @@ html.has-animations .section--hero .section__block .wp-block-heading .line {
 html.has-animations .section--hero .section__block .wp-block-heading .word {
   padding-bottom: 0.1em;
 }
-html.has-animations {
-}
 html.has-animations .section--hero-2 .section__block .wp-block-heading,
 html.has-animations .section--hero-2 .section__block p,
 html.has-animations .section--hero-2 .section__footer p {
@@ -198,13 +166,9 @@ html.has-animations .section--hero-2 .section__block .wp-block-heading .line {
 html.has-animations .section--hero-2 .section__block .wp-block-heading .word {
   padding-bottom: 0.1em;
 }
-html.has-animations {
-}
 html.has-animations .section--keep-reading .section__header,
 html.has-animations .section--keep-reading .wp-block-query .wp-block-post {
   visibility: hidden;
-}
-html.has-animations {
 }
 html.has-animations .section--mission .section__header .wp-block-heading.has-span-indent,
 html.has-animations .section--mission .list--first,
@@ -214,21 +178,15 @@ html.has-animations .section--mission .list--second {
 html.has-animations .section--mission .wp-block-heading.has-span-indent .text > * > * {
   opacity: 0.2;
 }
-html.has-animations {
-}
 html.has-animations .section--recent-projects .section__header p,
 html.has-animations .section--recent-projects .section__header .wp-block-heading,
 html.has-animations .section--recent-projects .wp-block-query .wp-block-post-template.is-layout-grid .wp-block-post,
 html.has-animations .section--recent-projects .section__footer .wp-block-buttons {
   visibility: hidden;
 }
-html.has-animations {
-}
 html.has-animations .section--related-projects .section__header,
 html.has-animations .section--related-projects .wp-block-query .wp-block-post {
   visibility: hidden;
-}
-html.has-animations {
 }
 html.has-animations .section--services .section__header > *,
 html.has-animations .section--services .item__number,
@@ -246,13 +204,9 @@ html.has-animations .section--services .item__title .word {
 html.has-animations .section--services .item__separator {
   width: 0;
 }
-html.has-animations {
-}
 html.has-animations .section--team .section__header,
 html.has-animations .section--team .team__members > * {
   visibility: hidden;
-}
-html.has-animations {
 }
 html.has-animations .section--testimonials .section__header .wp-block-heading,
 html.has-animations .section--testimonials .testimonials__item {

@@ -4,16 +4,13 @@
 Navigation
 -------------------------------------------------------*/
 .wp-block-navigation {
-
 	// Item
 	.wp-block-navigation-item {
-
 		// Has arrow
 		&.has-arrow a {
 			text-wrap: nowrap;
 
 			&::after {
-
 				@include mixins.media("break-large") {
 					content: "";
 					display: inline-block;
@@ -32,9 +29,7 @@ Navigation
 			&:hover,
 			&:focus,
 			&:active {
-
 				&::after {
-
 					@include mixins.media("break-large") {
 						animation: 0.35s iconArrow45 ease-in-out;
 					}
@@ -48,7 +43,6 @@ Navigation
 Animation for 45deg arrow icon
 */
 @keyframes iconArrow45 {
-
 	0% {
 		transform: translate(0, 0);
 		opacity: 1;

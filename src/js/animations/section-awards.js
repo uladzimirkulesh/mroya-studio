@@ -17,16 +17,22 @@ export function sectionAwards() {
 				start: ScrollTrigger.defaults().start,
 				toggleActions: 'play none none none',
 				once: true,
-			}
+			},
 		} );
 
 		// Title animations
-		sectionTitle && tl.fadeInUp( sectionTitle );
+		if ( sectionTitle ) {
+			tl.fadeInUp( sectionTitle );
+		}
 
 		// Skills block animations
-		awards?.length && tl.fadeInUp( awards, '<0.12' );
+		if ( awards?.length ) {
+			tl.fadeInUp( awards, '<0.12' );
+		}
 
 		// Text animations
-		sectionText && tl.fadeInUp( sectionText, '>-0.58' );
+		if ( sectionText ) {
+			tl.fadeInUp( sectionText, '>-0.58' );
+		}
 	} );
 }

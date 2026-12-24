@@ -1,8 +1,7 @@
 /*-------------------------------------------------------
 Section "Hero"
 -------------------------------------------------------*/
-.section--hero {
-
+html.has-animations .section--hero {
 	.section__block .wp-block-heading,
 	.section__block p,
 	.section__footer p,
@@ -11,7 +10,6 @@ Section "Hero"
 	}
 
 	.section__block .wp-block-heading {
-
 		.line {
 			margin-bottom: -0.1em;
 		}

@@ -20,7 +20,7 @@
  * @return void
  */
 function mroya_studio_assets() {
-	$suffix = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min';
+	$suffix  = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min';
 	$version = wp_get_theme()->get( 'Version' );
 
 	// Studio theme stylesheet.
@@ -56,7 +56,7 @@ function mroya_studio_assets() {
 			get_stylesheet_directory_uri() . '/assets/css/animations' . $suffix . '.css',
 			array(
 				'mroya-studio-style',
-				'mroya-premium-screen'
+				'mroya-premium-screen',
 			),
 			$version
 		);
@@ -143,7 +143,10 @@ add_action( 'init', 'mroya_studio_unregister_block_patterns', 999 );
  * Filtering the query to display related projects.
  *
  * @since Mroya Studio 1.0.0
- * @return $query
+ *
+ * @param array     $query Query arguments.
+ * @param \WP_Block $block Block instance.
+ * @return array Modified query arguments.
  */
 function mroya_studio_related_projects( $query, \WP_Block $block ) {
 	$block_context_query = $block->context['query'] ?? array();

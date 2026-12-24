@@ -12,10 +12,14 @@ export function sectionKeepReading() {
 		const tl = gsap.timeline( { delay: 0.3 } );
 
 		// Section header animations
-		sectionHeader && tl.call( animateHeader, [ sectionHeader ] );
+		if ( sectionHeader ) {
+			tl.call( animateHeader, [ sectionHeader ] );
+		}
 
 		// Posts animations
-		posts?.length && tl.call( animatePosts, [ posts ], '<0.12' );
+		if ( posts?.length ) {
+			tl.call( animatePosts, [ posts ], '<0.12' );
+		}
 	} );
 
 	// Animate header

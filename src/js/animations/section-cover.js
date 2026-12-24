@@ -9,10 +9,15 @@ export function sectionCover() {
 		const media = mediaBlock?.querySelectorAll( 'img, video' );
 
 		// Let's animate
-		mediaBlock && gsap.effects.fadeIn( mediaBlock, { delay: 0.3 } );
-		media && gsap.effects.parallax( media, {
-			scaleTo: 1,
-			parent: mediaBlock,
-		} );
+		if ( mediaBlock ) {
+			gsap.effects.fadeIn( mediaBlock, { delay: 0.3 } );
+		}
+
+		if ( media ) {
+			gsap.effects.parallax( media, {
+				scaleTo: 1,
+				parent: mediaBlock,
+			} );
+		}
 	} );
 }

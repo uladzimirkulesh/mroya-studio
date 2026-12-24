@@ -6,7 +6,9 @@ export function pageArchive() {
 		! document.body.classList.contains( 'blog' ) &&
 		! document.body.classList.contains( 'archive' ) &&
 		! document.body.classList.contains( 'search' )
-	) return;
+	) {
+		return;
+	}
 
 	const pageHeader = document.querySelector( '.page-header' );
 	const pageHeaderTitle = pageHeader?.querySelector( '.page-header__title' );
@@ -19,16 +21,29 @@ export function pageArchive() {
 	// Let's animate
 	const tl = gsap.timeline( { delay: 0.3 } );
 
-	pageHeaderTitle && tl.set( pageHeaderTitle, { autoAlpha: 1 } );
-	pageHeaderDescription && tl.set( pageHeaderDescription, { autoAlpha: 1 } );
+	if ( pageHeaderTitle ) {
+		tl.set( pageHeaderTitle, { autoAlpha: 1 } );
+	}
+
+	if ( pageHeaderDescription ) {
+		tl.set( pageHeaderDescription, { autoAlpha: 1 } );
+	}
 
 	// Label "start"
 	tl.addLabel( 'start' );
 
 	// Page header animations
-	pageHeaderTitle && tl.revealTextLinesMask( pageHeaderTitle );
-	pageHeaderDescription && tl.revealTextLinesMask( pageHeaderDescription, '<0.42' );
-	pageHeaderSearch && tl.fadeInUp( pageHeaderSearch, '<0.42' );
+	if ( pageHeaderTitle ) {
+		tl.revealTextLinesMask( pageHeaderTitle );
+	}
+
+	if ( pageHeaderDescription ) {
+		tl.revealTextLinesMask( pageHeaderDescription, '<0.42' );
+	}
+
+	if ( pageHeaderSearch ) {
+		tl.fadeInUp( pageHeaderSearch, '<0.42' );
+	}
 
 	// Posts animations
 	if ( posts?.length ) {
@@ -49,24 +64,28 @@ export function pageArchive() {
 	}
 
 	// Pagination animations
-	pagination && tl.call( animatePagination, [ pagination ] );
+	if ( pagination ) {
+		tl.call( animatePagination, [ pagination ] );
+	}
 
 	// No results animations
-	noResults && tl.fadeInUp( noResults );
+	if ( noResults ) {
+		tl.fadeInUp( noResults );
+	}
 
 	// Animate posts
-	function animatePosts( posts ) {
-		gsap.effects.fadeInUpBatch( posts );
+	function animatePosts( postsElements ) {
+		gsap.effects.fadeInUpBatch( postsElements );
 	}
 
 	// Animate pagination
-	function animatePagination( pagination ) {
+	function animatePagination( paginationEl ) {
 		ScrollTrigger.create( {
-			trigger: pagination,
+			trigger: paginationEl,
 			start: ScrollTrigger.defaults().start,
 			toggleActions: 'play none none none',
 			onEnter: () => {
-				gsap.effects.fadeInUp( pagination, { yPercent: 80 } );
+				gsap.effects.fadeInUp( paginationEl, { yPercent: 80 } );
 			},
 			once: true,
 		} );

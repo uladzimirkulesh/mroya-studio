@@ -20,7 +20,7 @@ export function initGallery() {
 						start: ScrollTrigger.defaults().start,
 						toggleActions: 'play none none none',
 					},
-				}
+				},
 			);
 		} );
 	} );

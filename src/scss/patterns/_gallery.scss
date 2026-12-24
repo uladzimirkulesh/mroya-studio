@@ -4,7 +4,6 @@
 Gallery (all styles)
 -------------------------------------------------------*/
 .gallery {
-
 	@include mixins.media("break-medium", max) {
 		grid-template-columns: 1fr;
 	}
@@ -27,7 +26,6 @@ Gallery (all styles)
 Gallery (style 3)
 -------------------------------------------------------*/
 .gallery--3 {
-
 	@include mixins.media("break-medium") {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}

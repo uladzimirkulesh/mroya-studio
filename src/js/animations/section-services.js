@@ -15,14 +15,18 @@ export function sectionServices() {
 				start: ScrollTrigger.defaults().start,
 				toggleActions: 'play none none none',
 				once: true,
-			}
+			},
 		} );
 
 		// Text animations
-		headerTexts?.length && tl.fadeInUp( headerTexts, { stagger: 0 } );
+		if ( headerTexts?.length ) {
+			tl.fadeInUp( headerTexts, { stagger: 0 } );
+		}
 
 		// Services list animations
-		servicesList && tl.call( animateServicesList, [ servicesList ], '<' );
+		if ( servicesList ) {
+			tl.call( animateServicesList, [ servicesList ], '<' );
+		}
 	} );
 
 	// Animate services list
@@ -33,9 +37,11 @@ export function sectionServices() {
 		const tl = gsap.timeline();
 
 		// Items animations
-		items?.length && items.forEach( ( item ) => {
-			tl.call( animateItem, [ item ], '<0.48' );
-		} );
+		if ( items?.length ) {
+			items.forEach( ( item ) => {
+				tl.call( animateItem, [ item ], '<0.48' );
+			} );
+		}
 	}
 
 	// Animate item
@@ -53,31 +59,46 @@ export function sectionServices() {
 				start: ScrollTrigger.defaults().start,
 				toggleActions: 'play none none none',
 				once: true,
-			}
+			},
 		} );
 
-		itemTitle && tl.set( itemTitle, { autoAlpha: 1 } );
-		itemDescription && tl.set( itemDescription, { autoAlpha: 1 } );
+		if ( itemTitle ) {
+			tl.set( itemTitle, { autoAlpha: 1 } );
+		}
+
+		if ( itemDescription ) {
+			tl.set( itemDescription, { autoAlpha: 1 } );
+		}
 
 		// Separators animations
-		separator && tl.fromTo( separator, {
-			width: 0,
-		}, {
-			width: '100%',
-			duration: gsap.defaults().duration,
-			stagger: gsap.defaults().stagger,
-		} );
+		if ( separator ) {
+			tl.fromTo( separator, {
+				width: 0,
+			}, {
+				width: '100%',
+				duration: gsap.defaults().duration,
+				stagger: gsap.defaults().stagger,
+			} );
+		}
 
 		// Number animations
-		itemNumber && tl.fadeInUp( itemNumber, '<0.12' );
+		if ( itemNumber ) {
+			tl.fadeInUp( itemNumber, '<0.12' );
+		}
 
 		// Title animations
-		itemTitle && tl.revealTextLinesMask( itemTitle, '<' );
+		if ( itemTitle ) {
+			tl.revealTextLinesMask( itemTitle, '<' );
+		}
 
 		// Description animations
-		itemDescription && tl.revealTextLinesMask( itemDescription, '<0.24' );
+		if ( itemDescription ) {
+			tl.revealTextLinesMask( itemDescription, '<0.24' );
+		}
 
 		// Tags animations
-		itemTags && tl.fadeInUp( itemTags, '>-0.72' );
+		if ( itemTags ) {
+			tl.fadeInUp( itemTags, '>-0.72' );
+		}
 	}
 }

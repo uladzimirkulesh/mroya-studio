@@ -18,7 +18,7 @@
 	<!-- wp:group {"tagName":"header","align":"wide","className":"section__header","layout":{"type":"default"}} -->
 	<header class="wp-block-group alignwide section__header">
 		<!-- wp:heading {"className":"has-span-indent","fontSize":"huge"} -->
-		<h2 class="wp-block-heading has-span-indent has-huge-font-size"><span class="indent"><?php echo esc_html_x( '[ Our mission ]', 'Mission section title','mroya-studio' ); ?></span><span class="text"><?php echo esc_html_x( 'We aim to give creators a flexible foundation that helps them present their work with clarity, confidence, and a distinct visual voice.', 'Mission section title', 'mroya-studio' ); ?></span></h2>
+		<h2 class="wp-block-heading has-span-indent has-huge-font-size"><span class="indent"><?php echo esc_html_x( '[ Our mission ]', 'Mission section title', 'mroya-studio' ); ?></span><span class="text"><?php echo esc_html_x( 'We aim to give creators a flexible foundation that helps them present their work with clarity, confidence, and a distinct visual voice.', 'Mission section title', 'mroya-studio' ); ?></span></h2>
 		<!-- /wp:heading -->
 	</header>
 	<!-- /wp:group -->

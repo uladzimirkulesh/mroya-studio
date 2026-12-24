@@ -3,9 +3,11 @@ Display Local Time
 -------------------------------------------------------*/
 export function localTime() {
 	const elements = document.querySelectorAll( '.local-time' );
-	if ( ! elements.length ) return;
+	if ( ! elements.length ) {
+		return;
+	}
 
-	elements.forEach( el => {
+	elements.forEach( ( el ) => {
 		const zone = el.id || 'Europe/Prague';
 		const now = new Date();
 		const options = {

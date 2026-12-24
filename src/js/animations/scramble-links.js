@@ -7,7 +7,7 @@ export function scrambleLinks() {
 	// Let's animate
 	const scramble = ( event ) => {
 		gsap.effects.scrambleText( event.target );
-	}
+	};
 
 	for ( const link of links ) {
 		link.addEventListener( 'pointerenter', scramble );

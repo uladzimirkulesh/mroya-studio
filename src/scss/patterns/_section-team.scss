@@ -4,7 +4,6 @@
 Section "Team"
 -------------------------------------------------------*/
 .section--team {
-
 	.team__members {
 		grid-template-columns: 1fr;
 		row-gap: var(--wp--preset--spacing--20);
@@ -18,37 +17,31 @@ Section "Team"
 		}
 
 		.team__member {
-
 			&:nth-child(5n-4) {
-
 				@include mixins.media("break-large") {
 					grid-column: 1;
 				}
 			}
 
 			&:nth-child(5n-3) {
-
 				@include mixins.media("break-large") {
 					grid-column: 3;
 				}
 			}
 
 			&:nth-child(5n-2) {
-
 				@include mixins.media("break-large") {
 					grid-column: 4;
 				}
 			}
 
 			&:nth-child(5n-1) {
-
 				@include mixins.media("break-large") {
 					grid-column: 2;
 				}
 			}
 
 			&:nth-child(5n) {
-
 				@include mixins.media("break-large") {
 					grid-column: 4;
 				}

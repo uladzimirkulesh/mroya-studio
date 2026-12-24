@@ -26,9 +26,7 @@ Section "Recent projects"
 		}
 
 		.wp-block-post {
-
-			&:nth-child(1){
-
+			&:nth-child(1) {
 				@include mixins.media("break-medium") {
 					grid-column: span 2;
 				}
@@ -37,7 +35,6 @@ Section "Recent projects"
 	}
 
 	.section__footer {
-
 		.wp-block-buttons {
 			grid-column: span 2;
 

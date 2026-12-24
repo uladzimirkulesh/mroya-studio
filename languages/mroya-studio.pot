@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: Uladzimir Kulesh <hello@mroya.eu>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-23T12:18:59+00:00\n"
+"POT-Creation-Date: 2026-12-24T16:49:20+00:00\n"
 "Project-Id-Version: Mroya Studio WordPress Theme 1.1.5\n"
 "Report-Msgid-Bugs-To: hello@mroya.eu\n"
 "X-Domain: mroya-studio\n"
@@ -21,7 +21,7 @@ msgstr ""
 
 #. Theme URI of the theme
 #: style.css:4
-#: patterns/footer.php:25
+#: patterns/footer.php:26
 msgid "https://mroya.eu/portfolio/mroya/"
 msgstr ""
 
@@ -500,20 +500,20 @@ msgid "A default footer section."
 msgstr ""
 
 #. translators: Copyright text.
-#: patterns/footer.php:24
+#: patterns/footer.php:25
 #, php-format
 msgid "© 2026, %s"
 msgstr ""
 
-#: patterns/footer.php:30
+#: patterns/footer.php:33
 msgid "Behance"
 msgstr ""
 
-#: patterns/footer.php:31
+#: patterns/footer.php:34
 msgid "Dribble"
 msgstr ""
 
-#: patterns/footer.php:32
+#: patterns/footer.php:35
 msgid "E-mail"
 msgstr ""
 
@@ -678,51 +678,51 @@ msgid "Contacts"
 msgstr ""
 
 #. translators: "Contact phone" text.
-#: patterns/page-contact.php:49
+#: patterns/page-contact.php:50
 #, php-format
 msgid "Phone: %s"
 msgstr ""
 
-#: patterns/page-contact.php:50
+#: patterns/page-contact.php:51
 msgid "tel:44209555014"
 msgstr ""
 
 #. translators: "Contact mail" text.
-#: patterns/page-contact.php:58
+#: patterns/page-contact.php:62
 #, php-format
 msgid "Email: %s"
 msgstr ""
 
-#: patterns/page-contact.php:59
+#: patterns/page-contact.php:63
 msgid "mailto:info@mroya.com"
 msgstr ""
 
-#: patterns/page-contact.php:70
+#: patterns/page-contact.php:76
 msgctxt "Address block title"
 msgid "Address"
 msgstr ""
 
-#: patterns/page-contact.php:76
+#: patterns/page-contact.php:82
 msgctxt "Address text"
 msgid "2118 Thornridge Cir. Syracuse,<br>Connecticut 35624"
 msgstr ""
 
-#: patterns/page-contact.php:86
+#: patterns/page-contact.php:92
 msgctxt "Working hours block title"
 msgid "Working Hours"
 msgstr ""
 
-#: patterns/page-contact.php:92
+#: patterns/page-contact.php:98
 msgctxt "Working hours text"
 msgid "Mon–Sat: 9am to 5pm"
 msgstr ""
 
-#: patterns/page-contact.php:96
+#: patterns/page-contact.php:102
 msgctxt "Working hours text"
 msgid "Sunday – Closed"
 msgstr ""
 
-#: patterns/page-contact.php:112
+#: patterns/page-contact.php:118
 msgctxt "Contact form title"
 msgid "Ask a Question"
 msgstr ""

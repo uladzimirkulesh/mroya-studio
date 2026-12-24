@@ -26,19 +26,23 @@ export function sectionClients() {
 
 		// Client list animations
 		const initClientListAnimations = () => {
-			if ( ! clientsList1 || ! clientsList2 ) return;
+			if ( ! clientsList1 || ! clientsList2 ) {
+				return;
+			}
 
 			const clients1 = clientsList1.querySelectorAll( '.clients-list__item' );
 			const clients2 = [ ...clientsList2.querySelectorAll( '.clients-list__item' ) ].reverse();
 
-			if ( ! clients1.length || ! clients2.length ) return;
+			if ( ! clients1.length || ! clients2.length ) {
+				return;
+			}
 
 			const contentWidth = section.querySelector( '.section__content' ).getBoundingClientRect().width;
 			const list1Width = clientsList1.getBoundingClientRect().width;
 			const list2Width = clientsList2.getBoundingClientRect().width;
 
-			ScrollTrigger.getById( `clientsList1Scroll-${sectionIndex}` )?.kill();
-			ScrollTrigger.getById( `clientsList2Scroll-${sectionIndex}` )?.kill();
+			ScrollTrigger.getById( `clientsList1Scroll-${ sectionIndex }` )?.kill();
+			ScrollTrigger.getById( `clientsList2Scroll-${ sectionIndex }` )?.kill();
 
 			gsap.fromTo(
 				clients1,
@@ -72,10 +76,10 @@ export function sectionClients() {
 									end: 'bottom top',
 									scrub: true,
 								},
-							}
+							},
 						);
 					},
-				}
+				},
 			);
 
 			gsap.fromTo(
@@ -110,10 +114,10 @@ export function sectionClients() {
 									end: 'bottom top',
 									scrub: true,
 								},
-							}
+							},
 						);
 					},
-				}
+				},
 			);
 		};
 		initClientListAnimations();

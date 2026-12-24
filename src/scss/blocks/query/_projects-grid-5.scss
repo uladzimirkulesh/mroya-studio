@@ -4,13 +4,9 @@
 Projects grid layout (style 5)
 -------------------------------------------------------*/
 .wp-block-query {
-
 	.is-layout-projects-grid--5 {
-
 		.wp-block-post {
-
 			@include mixins.media("break-wide") {
-
 				&:nth-child(12n-11),
 				&:nth-child(12n-6),
 				&:nth-child(12n-1) {

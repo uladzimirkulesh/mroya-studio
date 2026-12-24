@@ -10,7 +10,9 @@ export function sectionAbout() {
 		const skillsBlock = section.querySelector( '.block--skills' );
 
 		// Let's animate
-		sectionText && gsap.effects.revealTextWords( sectionText );
+		if ( sectionText ) {
+			gsap.effects.revealTextWords( sectionText );
+		}
 
 		const tl = gsap.timeline( {
 			scrollTrigger: {
@@ -18,15 +20,22 @@ export function sectionAbout() {
 				start: ScrollTrigger.defaults().start,
 				toggleActions: 'play none none none',
 				once: true,
-			}
+			},
 		} );
 
 		// Text animations
-		sectionTitle && tl.fadeInUp( sectionTitle );
-		sectionText && tl.fadeInUp( sectionText, '<0.12' );
+		if ( sectionTitle ) {
+			tl.fadeInUp( sectionTitle );
+		}
+
+		if ( sectionText ) {
+			tl.fadeInUp( sectionText, '<0.12' );
+		}
 
 		// Skills block animations
-		skillsBlock && tl.call( animateSkillsBlock, [ skillsBlock ], '<0.12' );
+		if ( skillsBlock ) {
+			tl.call( animateSkillsBlock, [ skillsBlock ], '<0.12' );
+		}
 	} );
 
 	// Animate skills block
@@ -42,37 +51,43 @@ export function sectionAbout() {
 				start: ScrollTrigger.defaults().start,
 				toggleActions: 'play none none none',
 				once: true,
-			}
+			},
 		} );
 
 		// Title animations
-		skillsTitle && tl.fromTo( skillsTitle, {
-			x: '-3rem',
-			autoAlpha: 0,
-		}, {
-			x: 0,
-			autoAlpha: 1,
-			duration: gsap.defaults().duration,
-		} );
+		if ( skillsTitle ) {
+			tl.fromTo( skillsTitle, {
+				x: '-3rem',
+				autoAlpha: 0,
+			}, {
+				x: 0,
+				autoAlpha: 1,
+				duration: gsap.defaults().duration,
+			} );
+		}
 
 		// Items animations
-		skillsItems?.length && tl.fromTo( skillsItems, {
-			x: '-3rem',
-			autoAlpha: 0,
-		}, {
-			x: 0,
-			autoAlpha: 1,
-			duration: gsap.defaults().duration,
-			stagger: gsap.defaults().stagger,
-		}, '<0.12' );
+		if ( skillsItems?.length ) {
+			tl.fromTo( skillsItems, {
+				x: '-3rem',
+				autoAlpha: 0,
+			}, {
+				x: 0,
+				autoAlpha: 1,
+				duration: gsap.defaults().duration,
+				stagger: gsap.defaults().stagger,
+			}, '<0.12' );
+		}
 
 		// Separators animations
-		skillsSeparators?.length && tl.fromTo( skillsSeparators, {
-			width: 0,
-		}, {
-			width: '100%',
-			duration: gsap.defaults().duration,
-			stagger: gsap.defaults().stagger,
-		}, '>-0.7' );
+		if ( skillsSeparators?.length ) {
+			tl.fromTo( skillsSeparators, {
+				width: 0,
+			}, {
+				width: '100%',
+				duration: gsap.defaults().duration,
+				stagger: gsap.defaults().stagger,
+			}, '>-0.7' );
+		}
 	}
 }

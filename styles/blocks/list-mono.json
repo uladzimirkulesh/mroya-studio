@@ -3,9 +3,7 @@
 	"version": 3,
 	"title": "Monospace",
 	"slug": "list-mono",
-	"blockTypes": [
-		"core/list"
-	],
+	"blockTypes": ["core/list"],
 	"styles": {
 		"color": {
 			"text": "var:preset|color|contrast-3"

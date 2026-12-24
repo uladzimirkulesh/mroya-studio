@@ -4,13 +4,11 @@
 Section "Related projects"
 -------------------------------------------------------*/
 .section--related-projects {
-
 	.section__header {
-
 		@include mixins.media("break-mobile", max) {
 			flex-direction: column;
-  			align-items: flex-start;
-  			row-gap: 0.25rem;
+			align-items: flex-start;
+			row-gap: 0.25rem;
 		}
 	}
 
