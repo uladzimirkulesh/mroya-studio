@@ -1,5 +1,5 @@
 {
-	"$schema": "https://schemas.wp.org/wp/7.1/theme.json",
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
 	"version": 3,
 	"settings": {
 		"custom": {
@@ -7,9 +7,6 @@
 				"background": "var:preset|color|accent",
 				"sidebar": {
 					"background": "var:preset|color|accent"
-				},
-				"input": {
-					"background": "var:preset|color|base"
 				},
 				"cursor": "var:preset|color|base"
 			},
@@ -377,6 +374,32 @@
 						"right": "1.125rem",
 						"bottom": "0.5rem",
 						"left": "1.125rem"
+					}
+				}
+			},
+			"textInput": {
+				"color": {
+					"background": "var:preset|color|base"
+				},
+				"spacing": {
+					"padding": {
+						"top": "0.5625rem",
+						"right": "1rem",
+						"bottom": "0.5625rem",
+						"left": "1rem"
+					}
+				}
+			},
+			"select": {
+				"color": {
+					"background": "var:preset|color|base"
+				},
+				"spacing": {
+					"padding": {
+						"top": "0.5625rem",
+						"right": "1rem",
+						"bottom": "0.5625rem",
+						"left": "1rem"
 					}
 				}
 			}

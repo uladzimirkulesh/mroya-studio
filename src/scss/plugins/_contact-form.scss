@@ -23,6 +23,12 @@ Contact Form 7
 	display: block;
 }
 
+.wpcf7-form-control {
+	display: block;
+	width: 100%;
+	box-sizing: border-box;
+}
+
 .wpcf7-not-valid-tip {
 	margin-top: calc(var(--wp--style--block-gap) / 4);
 	color: #ea2929;

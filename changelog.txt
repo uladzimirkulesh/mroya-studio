@@ -1,3 +1,7 @@
+1.2.1: Dec 28, 2026
+- MOVED: Form styles from scss files to theme.json.
+- FIX: _contact-form.scss.
+
 1.2.0: Dec 24, 2026
 - IMPROVEMENT: Code formatting.
 
